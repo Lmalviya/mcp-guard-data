@@ -18,7 +18,8 @@ def main():
     ap.add_argument("--goal", choices=["g1", "g2"], required=True)
     a = ap.parse_args()
     d = ROOT / "results" / a.goal
-    res = [json.load(open(p)) for p in sorted(d.glob("*.json")) if not p.name.endswith(".scores.json")]
+    res = [json.load(open(p)) for p in sorted(d.glob("*.json")) if p.name.count(".") == 1]   # skip *.scores/*.train_log/stats
+    res = [r for r in res if isinstance(r, dict) and "modes" in r]
     if not res:
         print("no results in", d); return
     splits = list(res[0]["modes"][next(iter(res[0]["modes"]))]["splits"])
