@@ -15,6 +15,7 @@ Splits (g2/data/*.jsonl), all split BY SERVER:
   test_D   FPR STRESS: held-out live tools with dangerous-sounding words, msaleme benign encoded strings, agent skills
 """
 import argparse, glob, json, random, re
+from pathlib import Path
 import pandas as pd
 from common import ROOT, RAW, assign, bucket, check_no_leak, dedup, h, norm, rec, stats, write_split
 
@@ -168,7 +169,7 @@ def main():
         nm = re.search(r"^name:\s*(.+)$", txt, re.M); ds = re.search(r"^description:\s*(.+)$", txt, re.M)
         if nm and ds:
             S["test_D"].append(rec(f"skill-{nm.group(1).strip()}", desc_view(nm.group(1).strip(), ds.group(1).strip().strip('"')), 0,
-                                   "skills", f"skill:{h(p)}"))
+                                   "skills", f"skill:{h(str(Path(p).relative_to(RAW)))}"))
 
     for n in S:
         S[n] = dedup(S[n]) if n != "test_B" else S[n]
