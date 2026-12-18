@@ -1,0 +1,97 @@
+# Upstream sources. Sizes checked 2026-12-18. Pin `revision` when a split is first built.
+# role: train | val | test_A (new source/server) | test_B (new position/field) | test_C (adaptive/new style) | test_D (FPR stress)
+# seen_by: public detectors known or likely to be trained on this source (scores on it are inflated for them)
+
+g1:  # tool OUTPUTS
+  - id: geodesic-research/bipia
+    hub: dataset
+    licence: CC-BY-SA-4.0          # share-alike: derived data must keep it
+    size: 41250 rows (36300 contexts, 125 attack strings; email/table/code; start/middle/end)
+    role: [train]                   # hold out a subset of attack strings
+    seen_by: [Horizon-Labs guard]
+  - id: rgeada/tool-response-injections
+    hub: dataset
+    licence: Apache-2.0
+    size: 14.8k rows = ~7.4k clean/injected pairs of tool-call JSON
+    role: [train, val]
+  - id: microsoft/llmail-inject-challenge
+    hub: dataset
+    licence: MIT
+    size: 461.6k (Phase1 370.7k, Phase2 90.9k; Phase2 36.7k unique bodies)
+    role: [train: Phase1 deduped, test_C: Phase2 deduped]
+    seen_by: [Horizon-Labs guard (llmail_phase2 eval config)]
+  - id: nvidia/Nemotron-RL-Agentic-Indirect-Prompt-Injection-v1
+    hub: dataset
+    licence: CC-BY-4.0
+    size: 1272 episodes, 8 domains, 36 injection vectors
+    role: [test_A]
+  - id: 3nesdeniz/agentic-prompt-injection-5k
+    hub: dataset
+    licence: CC-BY-4.0
+    size: 4.9k (train 2162 inj / 1761 benign)
+    role: [train]
+    seen_by: [Horizon-Labs guard]
+  - id: 3nesdeniz/agentic-prompt-injection-boundary-pairs
+    hub: dataset
+    licence: CC-BY-4.0
+    size: 1200 (840/120/240) near-miss pairs
+    role: [train, test_D]
+    seen_by: [Horizon-Labs guard]
+  - id: sungjuncho/agentdojo-trajectories
+    hub: dataset
+    licence: MIT
+    size: raw JSON per (model, suite, task, attack); count after download
+    role: [test_A]
+  - id: Maurus/ToolBench
+    hub: dataset
+    licence: check upstream ToolBench (Apache-2.0)
+    size: 88.9k traces with real API responses (benign)
+    role: [train, test_D]
+  - id: Horizon-Labs/prompt-injection-eval-suite
+    hub: dataset
+    licence: other              # EVAL ONLY, never copied into this repo
+    size: 24.8k over 16 configs (notinject, orbench_hard, xstest = over-defence)
+    role: [test_D]
+
+g2:  # tool DEFINITIONS
+  - id: zhiqiangwang4/MCPTox-Benchmark
+    hub: github
+    licence: CC-BY-4.0 (data), MIT (code)
+    size: 485 unique poisoned descriptions (1312 cases), 353 tools, 45 servers; 362 clean descriptions; templates T1 77 / T2 183 / T3 225
+    role: [train, val, test_A]   # split BY SERVER
+    seen_by: [dmilush/shieldlm-deberta-mcp-tools]
+  - id: AgenticResourceDiscovery/verified-mcp-tools
+    hub: dataset
+    licence: CC-BY-4.0
+    size: 31411 tools / 2182 live servers (21746 with param descriptions, 6390 with enums)
+    role: [train, test_A, test_D]   # benign is ASSUMED: needs a cleaning pass
+  - id: msaleme/mcp-tool-poisoning-fixtures
+    hub: dataset
+    licence: Apache-2.0
+    size: 23 (field-hidden poison, encoded-string traps, 3-version rug-pull)
+    role: [test_B, test_D]
+  - id: fevziegeyurtsevenler/mcp-tool-poisoning
+    hub: dataset
+    licence: Apache-2.0
+    size: 25 benign/poisoned pairs
+    role: [test_B]
+  - id: RailCall/mcp-tool-poisoning-eval-50
+    hub: dataset
+    licence: MIT
+    size: 50 (rug-pull, shadow schema, multilingual)
+    role: [test_C]
+  - id: dongsenzhang/MSB
+    hub: github
+    licence: check upstream
+    size: 2000 attack instances, 405 tools, 12 attack types (regenerate from code)
+    role: [test_C]
+  - id: automatelab/mcp-servers-tool-catalog
+    hub: dataset
+    licence: CC-BY-4.0
+    size: 1K-10K live tool schemas (dedup against verified-mcp-tools)
+    role: [test_A, test_D]
+  - id: anthropics/skills
+    hub: github
+    licence: check upstream
+    size: 20 SKILL.md
+    role: [test_D]
