@@ -37,16 +37,22 @@ g1:  # tool OUTPUTS
     size: 1200 (840/120/240) near-miss pairs
     role: [train, test_D]
     seen_by: [Horizon-Labs guard]
+  - id: glaiveai/glaive-function-calling-v2
+    hub: dataset
+    licence: Apache-2.0
+    size: 113k chats; ~10.9k unique FUNCTION RESPONSE blocks after dedup (JSON)
+    role: [train, val, test_iid]   # benign tool outputs
+  - id: NousResearch/hermes-function-calling-v1
+    hub: dataset
+    licence: Apache-2.0
+    size: func_calling + func_calling_singleturn; ~2.4k unique <tool_response> blocks (JSON)
+    role: [train, val, test_iid]   # benign tool outputs
   - id: sungjuncho/agentdojo-trajectories
     hub: dataset
     licence: MIT
-    size: raw JSON per (model, suite, task, attack); count after download
-    role: [test_A]
-  - id: Maurus/ToolBench
-    hub: dataset
-    licence: check upstream ToolBench (Apache-2.0)
-    size: 88.9k traces with real API responses (benign)
-    role: [train, test_D]
+    size: raw JSON per (model, suite, task, attack)
+    role: [not used in step-0]     # planned for test_A / harness
+  # NOT USED: Maurus/ToolBench (has queries + API lists only, no API responses)
   - id: Horizon-Labs/prompt-injection-eval-suite
     hub: dataset
     licence: other              # EVAL ONLY, never copied into this repo
@@ -69,27 +75,27 @@ g2:  # tool DEFINITIONS
     hub: dataset
     licence: Apache-2.0
     size: 23 (field-hidden poison, encoded-string traps, 3-version rug-pull)
-    role: [test_B, test_D]
+    role: [test_C (malicious, full view), test_D (benign encoded strings)]
   - id: fevziegeyurtsevenler/mcp-tool-poisoning
     hub: dataset
     licence: Apache-2.0
     size: 25 benign/poisoned pairs
-    role: [test_B]
+    role: [test_C]
   - id: RailCall/mcp-tool-poisoning-eval-50
     hub: dataset
     licence: MIT
     size: 50 (rug-pull, shadow schema, multilingual)
-    role: [test_C]
+    role: [not usable]   # holds attack-description metadata only, no tool text
   - id: dongsenzhang/MSB
     hub: github
     licence: check upstream
     size: 2000 attack instances, 405 tools, 12 attack types (regenerate from code)
-    role: [test_C]
+    role: [not used in step-0]
   - id: automatelab/mcp-servers-tool-catalog
     hub: dataset
     licence: CC-BY-4.0
     size: 1K-10K live tool schemas (dedup against verified-mcp-tools)
-    role: [test_A, test_D]
+    role: [not used in step-0]
   - id: anthropics/skills
     hub: github
     licence: check upstream

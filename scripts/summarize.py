@@ -1,0 +1,61 @@
+"""Collect results/<goal>/*.json into markdown tables (results/<goal>/SUMMARY.md) and print them.
+
+Main table: recall at the val-calibrated 1% FPR threshold (FPR for test_D), one row per model x mode.
+"""
+import argparse, json, sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from common import ROOT
+
+
+def fmt(x, pct=True):
+    return "-" if x is None or x != x else (f"{100 * x:.1f}" if pct else f"{x:.3f}")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--goal", choices=["g1", "g2"], required=True)
+    a = ap.parse_args()
+    d = ROOT / "results" / a.goal
+    res = [json.load(open(p)) for p in sorted(d.glob("*.json")) if not p.name.endswith(".scores.json")]
+    if not res:
+        print("no results in", d); return
+    splits = list(res[0]["modes"][next(iter(res[0]["modes"]))]["splits"])
+    lines = [f"# {a.goal} Step-0 results", "",
+             "Recall (%) of attacks at the threshold giving 1% FPR on val negatives; test_D shows FPR (%) instead "
+             "(lower is better). AUROC in brackets. ms/ex = mean latency per example on the run's device.", "",
+             "| model | mode | " + " | ".join(splits) + " | ms/ex (val) |", "|---" * (len(splits) + 3) + "|"]
+    for r in res:
+        for mode, m in r["modes"].items():
+            cells = []
+            for n in splits:
+                s = m["splits"][n]
+                if s["pos"] == 0:
+                    cells.append(f"FPR {fmt(s['fpr'])}")
+                else:
+                    cells.append(f"{fmt(s['recall'])} ({fmt(s['auroc'], False)})")
+            lines.append(f"| {r['tag']} | {mode} | " + " | ".join(cells) + f" | {m['splits']['val']['ms_per_example']} |")
+    for r in res:
+        for mode, m in r["modes"].items():
+            for n, s in m["splits"].items():
+                for k, v in s.items():
+                    if k.startswith("recall_by_"):
+                        lines += ["", f"**{r['tag']} / {mode} / {n} {k}:** " +
+                                  ", ".join(f"{kk}: {fmt(vv)}" for kk, vv in v.items())]
+    lines += ["", "## FPR by benign source (at the frozen threshold)", ""]
+    for r in res:
+        for mode, m in r["modes"].items():
+            parts = []
+            for n, s in m["splits"].items():
+                for src, b in s["by_source"].items():
+                    if b["fpr"] is not None and b["recall"] is None:
+                        parts.append(f"{n}/{src} {fmt(b['fpr'])}")
+            lines.append(f"- **{r['tag']} / {mode}:** " + "; ".join(parts))
+    txt = "\n".join(lines) + "\n"
+    (d / "SUMMARY.md").write_text(txt)
+    print(txt)
+
+
+if __name__ == "__main__":
+    main()

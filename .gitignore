@@ -3,3 +3,8 @@ __pycache__/
 *.pyc
 .venv/
 .ipynb_checkpoints/
+g1/data/
+g2/data/
+runs/
+results/*.scores.json
+results/g2/smoke.json
