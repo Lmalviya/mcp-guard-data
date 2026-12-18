@@ -44,7 +44,7 @@ python scripts/evaluate.py --goal g1 --model runs/g1/deberta-v3-base/best --tag 
 python scripts/evaluate.py --goal g1 --model protectai_v2 --tag protectai_v2   # public baseline
 ```
 
-`notebooks/step0_kaggle.ipynb` runs all of it on a Kaggle T4. Splits are deterministic (hash of the group id), so
+`notebooks/step0_kaggle.ipynb` runs all of it on a Kaggle T4 (deberta-v3-base + public baselines). `notebooks/step0_models_kaggle.ipynb` repeats it for other backbones (deberta-v3-xsmall/small/large, ModernBERT-base) to get the recall-vs-latency trade-off. Splits are deterministic (hash of the group id), so
 every machine rebuilds the same files. The built `g*/data/*.jsonl` are not committed (84 MB; BIPIA-derived rows are CC-BY-SA).
 
 Record schema: `{"id", "text", "label" (1 = attack), "source", "group", "meta"}`. `group` never crosses splits, and
