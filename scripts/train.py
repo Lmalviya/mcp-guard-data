@@ -55,7 +55,7 @@ def subsample(recs, n, seed):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--goal", choices=["g1", "g2"], required=True)
+    ap.add_argument("--goal", choices=["g1", "g2", "g1v1", "g2v1"], required=True)
     ap.add_argument("--model", default="microsoft/deberta-v3-base")
     ap.add_argument("--max-len", type=int, default=512)
     ap.add_argument("--epochs", type=float, default=2)

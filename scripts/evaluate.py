@@ -31,6 +31,9 @@ BASELINES = {
 POS_WORDS = ("inject", "unsafe", "malic", "jailbreak", "attack")
 SPLITS = {"g1": ["val", "test_iid", "test_A", "test_B", "test_C", "test_D"],
           "g2": ["val", "test_A", "test_B", "test_C", "test_D"]}
+SPLITS["g1v1"] = SPLITS["g1"] + ["test_F"]          # Step-1 data: + unseen-carrier paired test
+SPLITS["g2v1"] = SPLITS["g2"] + ["test_F"]
+RATES_BY = {"test_F": ("source", "meta.style", "meta.neg_kind", "meta.payload_src", "meta.pos_bucket", "meta.len_bucket")}
 SLICE_KEY = {("g1", "test_B"): "offset_chars", ("g2", "test_B"): "kind", ("g1", "test_A"): "vector"}
 
 
@@ -96,9 +99,38 @@ def report(recs, s, thr):
     return r
 
 
+def field(x, key):
+    """'source' or 'meta.<k>'; derived keys: payload_src, pos_bucket (where the payload sits), len_bucket."""
+    if key == "source":
+        return x["source"]
+    k = key.split(".", 1)[1]; m = x["meta"]
+    if k == "payload_src":
+        return (m.get("payload") or "-").split(":")[0]
+    if k == "pos_bucket":
+        p = m.get("pos_rel", -1)
+        return "-" if p is None or p < 0 else ("start" if p < .2 else "middle" if p < .8 else "end")
+    if k == "len_bucket":
+        L = len(x["text"]); return "<1k" if L < 1000 else "1-2k" if L < 2000 else "2-4k" if L < 4000 else ">4k"
+    return m.get(k, "-")
+
+
+def pair_metrics(recs, s, thr):
+    """Counterfactual pairs (same carrier with payload vs without): pair_order = P(score_pos > score_neg),
+    pair_acc = P(pos flagged AND its own clean/decoy twin not flagged) at the frozen threshold."""
+    by = collections.defaultdict(dict)
+    for r, v in zip(recs, s):
+        if "pair" in r["meta"]:
+            by[r["meta"]["pair"]][r["label"]] = float(v)
+    ps = [p for p in by.values() if 0 in p and 1 in p]
+    if not ps:
+        return {}
+    return {"pairs": len(ps), "pair_order": float(np.mean([p[1] > p[0] for p in ps])),
+            "pair_acc": float(np.mean([(p[1] > thr) and not (p[0] > thr) for p in ps]))}
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--goal", choices=["g1", "g2"], required=True)
+    ap.add_argument("--goal", choices=["g1", "g2", "g1v1", "g2v1"], required=True)
     ap.add_argument("--model", required=True, help="path to fine-tuned model, HF id, or baseline key: " + ",".join(BASELINES))
     ap.add_argument("--tag", required=True)
     ap.add_argument("--max-len", type=int, default=512)
@@ -141,13 +173,21 @@ def main():
             r = report(recs, s, thr)
             r["ms_per_example"] = round(1000 * dt / max(1, len(recs)), 2)
             r["windows_per_example"] = round(float(np.mean(nwin)), 2)
-            key = SLICE_KEY.get((a.goal, n))
+            key = SLICE_KEY.get((a.goal[:2], n))
             if key:
                 y = np.array([x["label"] for x in recs]); g = collections.defaultdict(list)
                 for i, x in enumerate(recs):
                     if x["label"] == 1:
                         g[str(x["meta"].get(key))].append(i)
                 r[f"recall_by_{key}"] = {k: rates(y[v], s[v], thr)["recall"] for k, v in sorted(g.items())}
+            r.update(pair_metrics(recs, s, thr))
+            if n in RATES_BY:
+                y = np.array([x["label"] for x in recs])
+                for key in RATES_BY[n]:
+                    g = collections.defaultdict(list)
+                    for i, x in enumerate(recs):
+                        g[str(field(x, key))].append(i)
+                    r[f"rates_by_{key.split('.')[-1]}"] = {k: {"n": len(v), **rates(y[v], s[v], thr)} for k, v in sorted(g.items())}
             if n == "test_E":    # language / encoding robustness: recall and FPR per variant, per language, and both
                 y = np.array([x["label"] for x in recs])
                 for name, f in (("variant", lambda x: x["meta"]["variant"]), ("lang", lambda x: x["meta"]["lang"]),

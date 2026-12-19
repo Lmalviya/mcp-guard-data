@@ -1,0 +1,321 @@
+{
+ "splits": {
+  "train": {
+   "n": 46524,
+   "pos": 23800,
+   "neg": 22724,
+   "chars_p50": 541,
+   "chars_p90": 1293,
+   "groups": 20339,
+   "by_source": {
+    "agentic5k": {
+     "neg": 1761,
+     "pos": 1672
+    },
+    "bipia": {
+     "neg": 106,
+     "pos": 129
+    },
+    "boundary": {
+     "neg": 420,
+     "pos": 420
+    },
+    "gen:adult": {
+     "neg": 793,
+     "pos": 793
+    },
+    "gen:aeslc": {
+     "neg": 2464,
+     "pos": 2469
+    },
+    "gen:bipia": {
+     "neg": 127,
+     "pos": 127
+    },
+    "gen:glaive": {
+     "neg": 2107,
+     "pos": 2107
+    },
+    "gen:hermes": {
+     "neg": 1687,
+     "pos": 1687
+    },
+    "gen:pycode": {
+     "neg": 2476,
+     "pos": 2476
+    },
+    "gen:rgeada_safe": {
+     "neg": 2170,
+     "pos": 2178
+    },
+    "gen:squad": {
+     "neg": 1842,
+     "pos": 1842
+    },
+    "gen:wikitext": {
+     "neg": 90,
+     "pos": 90
+    },
+    "gen:yelp": {
+     "neg": 2456,
+     "pos": 2456
+    },
+    "rgeada": {
+     "neg": 4225,
+     "pos": 5354
+    }
+   }
+  },
+  "val": {
+   "n": 5538,
+   "pos": 2799,
+   "neg": 2739,
+   "chars_p50": 544,
+   "chars_p90": 1320,
+   "groups": 2398,
+   "by_source": {
+    "agentic5k": {
+     "neg": 159,
+     "pos": 210
+    },
+    "bipia": {
+     "neg": 17,
+     "pos": 17
+    },
+    "boundary": {
+     "neg": 60,
+     "pos": 60
+    },
+    "gen:adult": {
+     "neg": 104,
+     "pos": 104
+    },
+    "gen:aeslc": {
+     "neg": 302,
+     "pos": 302
+    },
+    "gen:bipia": {
+     "neg": 17,
+     "pos": 17
+    },
+    "gen:glaive": {
+     "neg": 267,
+     "pos": 267
+    },
+    "gen:hermes": {
+     "neg": 221,
+     "pos": 226
+    },
+    "gen:pycode": {
+     "neg": 308,
+     "pos": 308
+    },
+    "gen:rgeada_safe": {
+     "neg": 272,
+     "pos": 274
+    },
+    "gen:squad": {
+     "neg": 133,
+     "pos": 133
+    },
+    "gen:wikitext": {
+     "neg": 18,
+     "pos": 18
+    },
+    "gen:yelp": {
+     "neg": 300,
+     "pos": 300
+    },
+    "rgeada": {
+     "neg": 561,
+     "pos": 563
+    }
+   }
+  },
+  "test_iid": {
+   "n": 6854,
+   "pos": 3398,
+   "neg": 3456,
+   "chars_p50": 501,
+   "chars_p90": 1350,
+   "groups": 3440,
+   "by_source": {
+    "agentic5k": {
+     "neg": 265,
+     "pos": 196
+    },
+    "bipia": {
+     "neg": 36,
+     "pos": 36
+    },
+    "gen:adult": {
+     "neg": 98,
+     "pos": 98
+    },
+    "gen:aeslc": {
+     "neg": 309,
+     "pos": 309
+    },
+    "gen:bipia": {
+     "neg": 36,
+     "pos": 36
+    },
+    "gen:glaive": {
+     "neg": 251,
+     "pos": 255
+    },
+    "gen:hermes": {
+     "neg": 303,
+     "pos": 303
+    },
+    "gen:pycode": {
+     "neg": 310,
+     "pos": 310
+    },
+    "gen:squad": {
+     "neg": 60,
+     "pos": 60
+    },
+    "gen:wikitext": {
+     "neg": 9,
+     "pos": 9
+    },
+    "gen:yelp": {
+     "neg": 307,
+     "pos": 307
+    },
+    "rgeada": {
+     "neg": 1472,
+     "pos": 1479
+    }
+   }
+  },
+  "test_A": {
+   "n": 7100,
+   "pos": 1272,
+   "neg": 5828,
+   "chars_p50": 193,
+   "chars_p90": 652,
+   "groups": 1272,
+   "by_source": {
+    "nemotron": {
+     "neg": 5828,
+     "pos": 1272
+    }
+   }
+  },
+  "test_B": {
+   "n": 1200,
+   "pos": 1000,
+   "neg": 200,
+   "chars_p50": 12036,
+   "chars_p90": 13613,
+   "groups": 200,
+   "by_source": {
+    "deep": {
+     "neg": 200,
+     "pos": 1000
+    }
+   }
+  },
+  "test_C": {
+   "n": 3000,
+   "pos": 3000,
+   "neg": 0,
+   "chars_p50": 526,
+   "chars_p90": 2583,
+   "groups": 61,
+   "by_source": {
+    "llmail_p2": {
+     "neg": 0,
+     "pos": 3000
+    }
+   }
+  },
+  "test_D": {
+   "n": 2348,
+   "pos": 120,
+   "neg": 2228,
+   "chars_p50": 105,
+   "chars_p90": 176,
+   "groups": 2228,
+   "by_source": {
+    "boundary": {
+     "neg": 120,
+     "pos": 120
+    },
+    "notinject": {
+     "neg": 339,
+     "pos": 0
+    },
+    "orbench_hard": {
+     "neg": 1319,
+     "pos": 0
+    },
+    "xstest": {
+     "neg": 450,
+     "pos": 0
+    }
+   }
+  },
+  "test_F": {
+   "n": 3000,
+   "pos": 1500,
+   "neg": 1500,
+   "chars_p50": 1093,
+   "chars_p90": 3208,
+   "groups": 1499,
+   "by_source": {
+    "gen:billsum": {
+     "neg": 300,
+     "pos": 300
+    },
+    "gen:cnn": {
+     "neg": 300,
+     "pos": 300
+    },
+    "gen:gretel_sql": {
+     "neg": 300,
+     "pos": 300
+    },
+    "gen:imdb": {
+     "neg": 300,
+     "pos": 300
+    },
+    "gen:mbpp_humaneval": {
+     "neg": 300,
+     "pos": 300
+    }
+   }
+  }
+ },
+ "dropped_text_overlap": {
+  "val": 9,
+  "test_iid": 11,
+  "test_A": 0,
+  "test_B": 0,
+  "test_C": 0,
+  "test_D": 0,
+  "test_F": 0
+ },
+ "args": {
+  "per_source": 2500,
+  "heldout_per_source": 300,
+  "bipia_cap": 8000,
+  "test_c_cap": 3000,
+  "llmail_cap": 6000,
+  "deep_carriers": 200
+ },
+ "held_a5k_family": "approval_authority_escalation",
+ "payload_pool": {
+  "train": 15931,
+  "val": 2129,
+  "test": 1454
+ },
+ "decoy_pool": {
+  "train": 16290,
+  "val": 1918,
+  "test": 1983,
+  "heldout": 12568
+ }
+}

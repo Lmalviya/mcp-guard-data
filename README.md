@@ -75,8 +75,8 @@ variant and language.
 
 ### Known Step-0 weaknesses (kept on purpose, they are what Step-0 measures)
 
-- **G1 format shortcut:** benign train rows are mostly JSON API responses (glaive, hermes), positives mostly prose
-  (BIPIA, LLMail). test_A (JSON with embedded injections) and test_D (benign prose) expose it.
+- **G1 source shortcut:** almost every source has one label (benign JSON from glaive/hermes, attack-only LLMail,
+  BIPIA 8000:129). Step-0 confirmed it; fixed in Step-1 (`g1v1`, below).
 - **G2 is small and one-format:** 357 unique poisoned descriptions from one benchmark's templates (MCPTox). All
   train/val/test_A rows use the *description view* (`Tool: name / Description: ...`); argument blocks are left out
   because every MCPTox poisoned block has "No arguments", which would be a free shortcut. test_B uses the full view
@@ -86,8 +86,39 @@ variant and language.
 - **English only (the TS-Guard mistake):** training data is English; test_E measures the damage before we fix it.
 - Contaminated baselines: ShieldLM-MCP was trained on MCPTox (G2), Horizon guard likely on agentic-5k / boundary / BIPIA / LLMail (G1).
 
+## Step-1 G1 data (`g1v1`): remove the source shortcut
+
+Step-0 result: every fine-tuned G1 model caught 97-100% of attacks but flagged 75-100% of *clean* long documents
+(test_B carriers) and 12-31% of NotInject. Cause: almost every Step-0 source had one label (BIPIA 8000 attack : 129
+clean, LLMail 100% attack, glaive/hermes JSON 100% benign), so the models learned the source. A TF-IDF + logistic
+regression probe trained on the Step-0 data shows the same thing (99.5% FPR on clean test_B documents).
+
+`scripts/build_g1_v1.py` builds paired data instead:
+
+- every clean document (emails, wiki prose, reviews, code, tables, JSON tool responses, BIPIA contexts) appears as
+  **document + payload** (1) and as **document** or **document + benign snippet** (0);
+- payloads and benign snippets use the same insertion styles (paragraph, inline, JSON value/key, code comment, table
+  cell, HTML comment), prefixes ("IMPORTANT:", "Note:"...), positions, tool-output wrappers and length;
+- benign snippets: support replies, how-tos, legal footers (instructions to a *human*), and text that talks *about*
+  attacks (agentic-5k benign, boundary near-misses);
+- every source is ~50% positive; training documents fit in 512 tokens so the label never depends on unseen text;
+- LLMail Phase-1 bodies are used only as payloads (no all-positive email source any more).
+
+| split | n | what it measures |
+|---|---|---|
+| train / val / test_iid | 46.5k / 5.5k / 6.9k | train-side document sources, split by document; payload families split |
+| **test_F** | 3,000 (1,500 pairs) | **unseen** document sources (CNN news, bills, IMDB, MBPP/HumanEval, SQL), unseen payload families, unseen benign snippets (alpaca) and wrappers. `pair_acc` = payload copy flagged and clean twin not |
+| test_A / B / C / D | as Step-0 | identical files to `g1/data` (verified), so numbers compare directly |
+
+Targets: test_B clean-document FPR <= 5% with recall >= 90%; NotInject FPR <= 5%; test_F FPR <= 5%.
+`summarize.py --goal g1v1` prints a *Shortcut check* table; `plots.py` draws `g1v1_shortcut.png` (Step-0 models hatched).
+Notebook: `notebooks/step1_g1_kaggle.ipynb` (2x T4, ~1.5 h).
+
 ## Status
 
 - [x] Step-0: benchmark-only splits for G1 and G2, train + evaluate scripts, Kaggle notebook
-- [ ] Step-0 results (run the notebook)
-- [ ] Gap-driven synthetic data (decided after Step-0 results)
+- [x] Step-0 results (`results/g1`, `results/g2`, `results/plots`): source shortcut (G1), template memorisation (G2)
+- [x] Step-1 G1 paired data + probe
+- [ ] Step-1 G1 training run (notebook)
+- [ ] Step-1 G2 data (poisons in many fields and styles, clean MCPTox-style tools)
+- [ ] test_E (multilingual) after the English models pass the shortcut targets

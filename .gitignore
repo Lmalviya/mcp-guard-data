@@ -5,6 +5,7 @@ __pycache__/
 .ipynb_checkpoints/
 g1/data/
 g2/data/
+g1v1/data/
 runs/
 results/*.scores.json
 results/g2/smoke.json

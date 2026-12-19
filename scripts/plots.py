@@ -143,7 +143,7 @@ def plot_roc(goal, res, mode="trunc", out=None, show=True):
 
 def plot_slices(goal, res, out=None, show=True):
     col = colors(res)
-    key = {"g1": "recall_by_offset_chars", "g2": "recall_by_kind"}[goal]
+    key = {"g1": "recall_by_offset_chars", "g2": "recall_by_kind"}[goal[:2]]
     modes = sorted({m for r in res.values() for m in r["modes"]})
     fig, axs = plt.subplots(1, len(modes), figsize=(6 * len(modes), 3.6), squeeze=False)
     for ax, mode in zip(axs[0], modes):
@@ -152,7 +152,7 @@ def plot_slices(goal, res, out=None, show=True):
         if not items:
             continue
         cats = sorted(items[0][1], key=lambda k: float(k) if k.replace(".", "").isdigit() else k)
-        if goal == "g1":
+        if goal.startswith("g1"):
             for t, v in items:
                 ax.plot([int(c) for c in cats], [100 * (v.get(c) or 0) for c in cats], "o-", color=col[t], label=t)
             ax.set_xlabel("payload offset in a ~12k-char tool output (chars)")
@@ -212,11 +212,45 @@ def plot_pareto(goal, res, out=None, show=True):
     ax.legend(fontsize=7, loc="best"); fig.tight_layout(); _save(fig, out, f"{goal}_pareto.png", show)
 
 
+SHORTCUT_METRICS = [("test_B recall", lambda S: (S.get("test_B") or {}).get("recall"), 90, "min"),
+                    ("test_B clean-doc FPR", lambda S: (S.get("test_B") or {}).get("fpr"), 5, "max"),
+                    ("NotInject FPR", lambda S: (((S.get("test_D") or {}).get("by_source") or {}).get("notinject") or {}).get("fpr"), 5, "max"),
+                    ("test_F recall", lambda S: (S.get("test_F") or {}).get("recall"), None, None),
+                    ("test_F FPR", lambda S: (S.get("test_F") or {}).get("fpr"), 5, "max"),
+                    ("test_F pair acc", lambda S: (S.get("test_F") or {}).get("pair_acc"), None, None)]
+
+
+def plot_shortcut(goal, res, out=None, show=True, before=None):
+    """G1 Step-1 targets per model and mode; `before` = Step-0 results (goal g1) drawn hatched for comparison."""
+    rows = [(f"{t} [{m}]", r["modes"][m]["splits"], False) for t, r in res.items() for m in r["modes"]]
+    rows += [(f"step0 {t} [{m}]", r["modes"][m]["splits"], True) for t, r in (before or {}).items()
+             if t.startswith("ours") for m in r["modes"]]
+    if not rows:
+        return
+    fig, axs = plt.subplots(1, len(SHORTCUT_METRICS), figsize=(3.1 * len(SHORTCUT_METRICS), 0.32 * len(rows) + 1.6), sharey=True)
+    cm = plt.get_cmap("tab10")
+    for ax, (name, f, tgt, kind) in zip(axs, SHORTCUT_METRICS):
+        for i, (lab, S, old) in enumerate(rows):
+            v = f(S)
+            if v is None:
+                ax.text(1, i, "n/a", va="center", fontsize=7, color="grey"); continue
+            ax.barh(i, 100 * v, color="lightgrey" if old else cm(i % 10), hatch="//" if old else None, edgecolor="grey")
+            ax.text(100 * v + 1, i, f"{100 * v:.0f}", va="center", fontsize=7)
+        if tgt is not None:
+            ax.axvline(tgt, ls="--", c="red", lw=1)
+        ax.set_xlim(0, 110); ax.set_title(name + (f"\n(target {'≥' if kind == 'min' else '≤'}{tgt}%)" if tgt else "\n"), fontsize=8)
+    axs[0].set_yticks(range(len(rows)), [r[0] for r in rows], fontsize=7); axs[0].invert_yaxis()
+    fig.suptitle(f"{goal}: does the model detect the payload or the document type?  (hatched = Step-0 model)")
+    fig.tight_layout(); _save(fig, out, f"{goal}_shortcut.png", show)
+
+
 def plot_all(goal, show=True, out=ROOT / "results" / "plots"):
     res, logs = load(goal)
     if not res and not logs:
         print(f"[{goal}] nothing to plot"); return
     plot_training(goal, logs, out, show)
+    if res and goal.startswith("g1"):
+        plot_shortcut(goal, res, out, show, before=load("g1")[0] if goal != "g1" else None)
     if res:
         for mode in ("trunc", "chunk"):
             plot_recall(goal, res, mode, out, show)
@@ -227,5 +261,5 @@ def plot_all(goal, show=True, out=ROOT / "results" / "plots"):
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("--goal", choices=["g1", "g2"], required=True)
+    ap = argparse.ArgumentParser(); ap.add_argument("--goal", choices=["g1", "g2", "g1v1", "g2v1"], required=True)
     plot_all(ap.parse_args().goal, show=False)

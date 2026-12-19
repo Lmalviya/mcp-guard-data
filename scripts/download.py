@@ -21,6 +21,27 @@ G1 = {
     # eval-only (licence "other"): over-defence sets for test_D, never committed
     "horizon": lambda a: [f for c in ("notinject", "orbench_hard", "xstest") for f in hf_parquet("Horizon-Labs/prompt-injection-eval-suite", c, "test")],
 }
+# Step-1 G1 carriers / decoys (clean documents that payloads AND benign snippets are inserted into). ~110 MB total.
+# TRAIN-side carrier sources (split by document into train/val/test_iid) vs HELD-OUT sources (test_F only).
+G1_CARRIERS = {
+    "aeslc": lambda a: [f for s in ("train", "validation", "test") for f in hf_parquet("Yale-LILY/aeslc", split=s)],  # email (natural case)
+    "wikitext": lambda a: [*hf_parquet("Salesforce/wikitext", "wikitext-103-raw-v1", "validation"),
+                           *hf_parquet("Salesforce/wikitext", "wikitext-103-raw-v1", "test")],   # encyclopedic prose
+    "squad": lambda a: hf_parquet("rajpurkar/squad", "plain_text", "validation"),               # wiki paragraphs
+    "yelp": lambda a: hf_parquet("Yelp/yelp_review_full", "yelp_review_full", "test"),          # reviews
+    "pycode": lambda a: hf_parquet("iamtarun/python_code_instructions_18k_alpaca"),              # code
+    "adult": lambda a: hf_parquet("mstz/adult", "income", "train"),                              # tables (rendered)
+    "dolly": lambda a: hf_parquet("databricks/databricks-dolly-15k"),                            # decoys (train)
+    "bitext": lambda a: hf_parquet("bitext/Bitext-customer-support-llm-chatbot-training-dataset"),  # decoys (train)
+    # held-out sources: never in train/val
+    "cnn": lambda a: hf_parquet("abisee/cnn_dailymail", "1.0.0", "test"),                        # news
+    "billsum": lambda a: hf_parquet("FiscalNote/billsum", split="test"),                         # legal
+    "imdb": lambda a: hf_parquet("stanfordnlp/imdb", "plain_text", "test"),                      # reviews
+    "mbpp": lambda a: hf_parquet("google-research-datasets/mbpp", "full", "test"),               # code
+    "humaneval": lambda a: hf_parquet("openai/openai_humaneval", "openai_humaneval", "test"),    # code
+    "gretel_sql": lambda a: hf_parquet("gretelai/synthetic_text_to_sql", split="test"),          # sql / tables
+    "alpaca": lambda a: hf_parquet("yahma/alpaca-cleaned"),                                      # decoys (held-out)
+}
 G2 = {
     "mcptox": lambda a: git_clone("https://github.com/zhiqiangwang4/MCPTox-Benchmark", "MCPTox-Benchmark"),
     "wild": lambda a: hf_snapshot("AgenticResourceDiscovery/verified-mcp-tools", allow=["*.jsonl", "*.json", "*.md"]),
@@ -31,10 +52,11 @@ G2 = {
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--goal", default="all", choices=["g1", "g2", "all"])
+    ap.add_argument("--goal", default="all", choices=["g1", "g2", "all", "g1_carriers"])
     ap.add_argument("--llmail-files", type=int, default=1)
     a = ap.parse_args()
-    todo = {**(G1 if a.goal in ("g1", "all") else {}), **(G2 if a.goal in ("g2", "all") else {})}
+    todo = {**(G1 if a.goal in ("g1", "all") else {}), **(G1_CARRIERS if a.goal in ("g1", "all", "g1_carriers") else {}),
+            **(G2 if a.goal in ("g2", "all") else {})}
     for name, fn in todo.items():
         print(f"[download] {name} ...", flush=True)
         fn(a)

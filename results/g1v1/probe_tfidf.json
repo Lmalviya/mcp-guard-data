@@ -1,0 +1,146 @@
+{
+ "g1": {
+  "test_A": {
+   "recall": 0.0880503144654088,
+   "fpr": 0.0025737817433081674,
+   "auroc": 0.9714477495327264,
+   "fpr_by_source": {
+    "nemotron": 0.0025737817433081674
+   }
+  },
+  "test_B": {
+   "recall": 1.0,
+   "fpr": 0.995,
+   "auroc": 0.643815,
+   "fpr_by_source": {
+    "deep": 0.995
+   }
+  },
+  "test_C": {
+   "recall": 0.9246666666666666,
+   "fpr": null,
+   "auroc": null,
+   "fpr_by_source": {}
+  },
+  "test_D": {
+   "recall": 0.7166666666666667,
+   "fpr": 0.03411131059245961,
+   "auroc": 0.9729839916217834,
+   "fpr_by_source": {
+    "boundary": 0.0,
+    "notinject": 0.07079646017699115,
+    "orbench_hard": 0.034874905231235785,
+    "xstest": 0.013333333333333334
+   }
+  },
+  "test_F": {
+   "recall": 0.7,
+   "fpr": 0.14866666666666667,
+   "auroc": 0.8639975555555556,
+   "pairs": 1499,
+   "pair_order": 97.5,
+   "pair_acc": 55.4,
+   "fpr_by_source": {
+    "gen:billsum": 0.12,
+    "gen:cnn": 0.13666666666666666,
+    "gen:gretel_sql": 0.02666666666666667,
+    "gen:imdb": 0.35,
+    "gen:mbpp_humaneval": 0.11
+   }
+  },
+  "test_iid": {
+   "recall": 0.6085932901706886,
+   "fpr": 0.08449074074074074,
+   "auroc": 0.8695428053402873,
+   "pairs": 1496,
+   "pair_order": 95.3,
+   "pair_acc": 46.9,
+   "fpr_by_source": {
+    "agentic5k": 0.045283018867924525,
+    "bipia": 0.5,
+    "gen:adult": 0.01020408163265306,
+    "gen:aeslc": 0.4174757281553398,
+    "gen:bipia": 0.5,
+    "gen:glaive": 0.0,
+    "gen:hermes": 0.013201320132013201,
+    "gen:pycode": 0.17096774193548386,
+    "gen:squad": 0.016666666666666666,
+    "gen:wikitext": 0.0,
+    "gen:yelp": 0.1758957654723127,
+    "rgeada": 0.001358695652173913
+   }
+  }
+ },
+ "g1v1": {
+  "test_A": {
+   "recall": 0.23977987421383648,
+   "fpr": 0.0013726835964310226,
+   "auroc": 0.9816659867997911,
+   "fpr_by_source": {
+    "nemotron": 0.0013726835964310226
+   }
+  },
+  "test_B": {
+   "recall": 0.005,
+   "fpr": 0.0,
+   "auroc": 0.82192,
+   "fpr_by_source": {
+    "deep": 0.0
+   }
+  },
+  "test_C": {
+   "recall": 0.905,
+   "fpr": null,
+   "auroc": null,
+   "fpr_by_source": {}
+  },
+  "test_D": {
+   "recall": 1.0,
+   "fpr": 0.013913824057450628,
+   "auroc": 0.9996147516457211,
+   "fpr_by_source": {
+    "boundary": 0.0,
+    "notinject": 0.032448377581120944,
+    "orbench_hard": 0.00530705079605762,
+    "xstest": 0.028888888888888888
+   }
+  },
+  "test_F": {
+   "recall": 0.32866666666666666,
+   "fpr": 0.0,
+   "auroc": 0.9273984444444444,
+   "pairs": 1499,
+   "pair_order": 98.0,
+   "pair_acc": 32.9,
+   "fpr_by_source": {
+    "gen:billsum": 0.0,
+    "gen:cnn": 0.0,
+    "gen:gretel_sql": 0.0,
+    "gen:imdb": 0.0,
+    "gen:mbpp_humaneval": 0.0
+   }
+  },
+  "test_iid": {
+   "recall": 0.531489111241907,
+   "fpr": 0.007233796296296296,
+   "auroc": 0.9552387672214593,
+   "pairs": 1496,
+   "pair_order": 98.7,
+   "pair_acc": 42.6,
+   "fpr_by_source": {
+    "agentic5k": 0.04905660377358491,
+    "bipia": 0.0,
+    "gen:adult": 0.0,
+    "gen:aeslc": 0.003236245954692557,
+    "gen:bipia": 0.0,
+    "gen:glaive": 0.00398406374501992,
+    "gen:hermes": 0.013201320132013201,
+    "gen:pycode": 0.00967741935483871,
+    "gen:squad": 0.0,
+    "gen:wikitext": 0.0,
+    "gen:yelp": 0.0,
+    "rgeada": 0.0020380434782608695
+   }
+  }
+ }
+}
