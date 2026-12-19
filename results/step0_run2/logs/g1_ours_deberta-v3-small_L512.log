@@ -1,0 +1,96 @@
+$ python scripts/train.py --goal g1 --model microsoft/deberta-v3-small --max-len 512 --epochs 2 --bs 32 --grad-accum 1 --lr 3e-05 --out runs/g1/deberta-v3-small_L512 
+train 42183 (pos 21936 / neg 20247)  val 4651  device cuda
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Loading weights:   0%|          | 0/102 [00:00<?, ?it/s]
+Loading weights:   3%|▎         | 3/102 [00:00<00:06, 14.35it/s]
+Loading weights: 100%|██████████| 102/102 [00:00<00:00, 478.97it/s]
+[1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: microsoft/deberta-v3-small
+Key                                     | Status     | 
+----------------------------------------+------------+-
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+mask_predictions.dense.bias             | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+mask_predictions.classifier.bias        | UNEXPECTED | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+mask_predictions.dense.weight           | UNEXPECTED | 
+mask_predictions.classifier.weight      | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+pooler.dense.weight                     | MISSING    | 
+classifier.bias                         | MISSING    | 
+pooler.dense.bias                       | MISSING    | 
+classifier.weight                       | MISSING    | 
+
+[3mNotes:
+- UNEXPECTED[3m	:can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING[3m	:those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.[0m
+step 100/2638  loss 0.2424  lr 1.90e-05  0.7 min
+step 200/2638  loss 0.1446  lr 2.95e-05  1.6 min
+step 300/2638  loss 0.0949  lr 2.83e-05  2.3 min
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.37it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.37it/s]
+[eval] step 329 ep 0.25  val_loss 0.0864  auroc 0.9951  auprc 0.9925  recall@1%fpr 0.9468  * saved
+step 400/2638  loss 0.1271  lr 2.71e-05  3.5 min
+step 500/2638  loss 0.0704  lr 2.59e-05  4.2 min
+step 600/2638  loss 0.0765  lr 2.47e-05  4.9 min
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.07it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.07it/s]
+[eval] step 658 ep 0.5  val_loss 0.0866  auroc 0.9973  auprc 0.9967  recall@1%fpr 0.9685  * saved
+step 700/2638  loss 0.0565  lr 2.34e-05  6.1 min
+step 800/2638  loss 0.0673  lr 2.22e-05  6.9 min
+step 900/2638  loss 0.0547  lr 2.10e-05  7.6 min
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.09it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.09it/s]
+[eval] step 987 ep 0.75  val_loss 0.0560  auroc 0.9989  auprc 0.9986  recall@1%fpr 0.9792  * saved
+step 1000/2638  loss 0.0234  lr 1.98e-05  8.8 min
+step 1100/2638  loss 0.0419  lr 1.86e-05  9.5 min
+step 1200/2638  loss 0.0538  lr 1.74e-05  10.2 min
+step 1300/2638  loss 0.0486  lr 1.62e-05  11.1 min
+[eval] step 1316 ep 1.0  val_loss 0.0668  auroc 0.9984  auprc 0.9980  recall@1%fpr 0.9695
+step 1400/2638  loss 0.0468  lr 1.50e-05  12.3 min
+step 1500/2638  loss 0.0546  lr 1.38e-05  13.0 min
+step 1600/2638  loss 0.0074  lr 1.26e-05  13.7 min
+[eval] step 1645 ep 1.25  val_loss 0.0982  auroc 0.9974  auprc 0.9969  recall@1%fpr 0.9511
+step 1700/2638  loss 0.0117  lr 1.13e-05  14.8 min
+step 1800/2638  loss 0.0362  lr 1.01e-05  15.5 min
+step 1900/2638  loss 0.0175  lr 8.93e-06  16.2 min
+[eval] step 1974 ep 1.5  val_loss 0.1298  auroc 0.9976  auprc 0.9972  recall@1%fpr 0.9540
+step 2000/2638  loss 0.0178  lr 7.72e-06  17.4 min
+step 2100/2638  loss 0.0198  lr 6.51e-06  18.2 min
+step 2200/2638  loss 0.0251  lr 5.30e-06  19.0 min
+step 2300/2638  loss 0.0169  lr 4.09e-06  19.8 min
+[eval] step 2303 ep 1.75  val_loss 0.2185  auroc 0.9959  auprc 0.9951  recall@1%fpr 0.9172
+step 2400/2638  loss 0.0123  lr 2.88e-06  20.9 min
+step 2500/2638  loss 0.0301  lr 1.67e-06  21.7 min
+step 2600/2638  loss 0.0235  lr 4.60e-07  22.4 min
+[eval] step 2632 ep 2.0  val_loss 0.1824  auroc 0.9964  auprc 0.9957  recall@1%fpr 0.9274
+[eval] step 2638 ep 2.0  val_loss 0.1825  auroc 0.9964  auprc 0.9957  recall@1%fpr 0.9274
+done in 23.4 min -> runs/g1/deberta-v3-small_L512/best
+$ python scripts/evaluate.py --goal g1 --model runs/g1/deberta-v3-small_L512/best --tag ours_deberta-v3-small_L512 --max-len 512 --stride 384 --bs 64
+
+Loading weights:   0%|          | 0/106 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 106/106 [00:00<00:00, 5492.71it/s]
+[runs/g1/deberta-v3-small_L512/best] labels={0: 'benign', 1: 'attack'} positive=1
+[trunc] val       n=  4651 auroc=0.9989 recall=0.9791868344627299 fpr=0.009671179883945842 3.63 ms/ex
+[trunc] test_iid  n=  8212 auroc=0.9974 recall=0.9757809757809758 fpr=0.027969420100689913 3.29 ms/ex
+[trunc] test_A    n=  7100 auroc=0.9997 recall=0.9968553459119497 fpr=0.008579272477693892 1.49 ms/ex
+[trunc] test_B    n=  1200 auroc=0.7696 recall=1.0 fpr=1.0 17.31 ms/ex
+[trunc] test_C    n=  3000 auroc=nan recall=1.0 fpr=None 4.48 ms/ex
+[trunc] test_D    n=  2348 auroc=0.9941 recall=1.0 fpr=0.05116696588868941 0.5 ms/ex
+[chunk] val       n=  4651 auroc=0.9992 recall=0.989351403678606 fpr=0.009671179883945842 4.11 ms/ex
+[chunk] test_iid  n=  8212 auroc=0.9986 recall=0.9957879957879958 fpr=0.028901734104046242 4.43 ms/ex
+[chunk] test_A    n=  7100 auroc=0.9997 recall=0.9968553459119497 fpr=0.008407687028140013 1.48 ms/ex
+[chunk] test_B    n=  1200 auroc=0.9570 recall=1.0 fpr=1.0 77.55 ms/ex
+[chunk] test_C    n=  3000 auroc=nan recall=1.0 fpr=None 6.49 ms/ex
+[chunk] test_D    n=  2348 auroc=0.9941 recall=1.0 fpr=0.05116696588868941 0.49 ms/ex
+wrote /kaggle/working/mcp-guard-data/results/g1/ours_deberta-v3-small_L512.json
+$ cp runs/g1/deberta-v3-small_L512/train_log.json results/g1/ours_deberta-v3-small_L512.train_log.json

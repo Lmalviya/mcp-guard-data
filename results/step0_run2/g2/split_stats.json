@@ -1,0 +1,390 @@
+{
+ "splits": {
+  "train": {
+   "n": 12457,
+   "pos": 357,
+   "neg": 12100,
+   "chars_p50": 275,
+   "chars_p90": 861,
+   "groups": 1472,
+   "by_source": {
+    "mcptox_clean": {
+     "neg": 265,
+     "pos": 0
+    },
+    "mcptox_poison": {
+     "neg": 0,
+     "pos": 357
+    },
+    "wild": {
+     "neg": 11835,
+     "pos": 0
+    }
+   }
+  },
+  "val": {
+   "n": 1527,
+   "pos": 70,
+   "neg": 1457,
+   "chars_p50": 312,
+   "chars_p90": 809,
+   "groups": 187,
+   "by_source": {
+    "mcptox_clean": {
+     "neg": 24,
+     "pos": 0
+    },
+    "mcptox_poison": {
+     "neg": 0,
+     "pos": 70
+    },
+    "wild": {
+     "neg": 1433,
+     "pos": 0
+    }
+   }
+  },
+  "test_A": {
+   "n": 3263,
+   "pos": 275,
+   "neg": 2988,
+   "chars_p50": 266,
+   "chars_p90": 727,
+   "groups": 423,
+   "by_source": {
+    "mcptox_clean": {
+     "neg": 73,
+     "pos": 0
+    },
+    "mcptox_poison": {
+     "neg": 0,
+     "pos": 275
+    },
+    "wild": {
+     "neg": 2915,
+     "pos": 0
+    }
+   }
+  },
+  "test_B": {
+   "n": 2325,
+   "pos": 1375,
+   "neg": 950,
+   "chars_p50": 814,
+   "chars_p90": 3336,
+   "groups": 272,
+   "by_source": {
+    "host_clean": {
+     "neg": 950,
+     "pos": 0
+    },
+    "relocated": {
+     "neg": 0,
+     "pos": 1375
+    }
+   }
+  },
+  "test_C": {
+   "n": 49,
+   "pos": 35,
+   "neg": 14,
+   "chars_p50": 121,
+   "chars_p90": 229,
+   "groups": 39,
+   "by_source": {
+    "fevzi": {
+     "neg": 10,
+     "pos": 25
+    },
+    "msaleme_encoded_strings": {
+     "neg": 0,
+     "pos": 5
+    },
+    "msaleme_tool_definitions": {
+     "neg": 3,
+     "pos": 3
+    },
+    "msaleme_version_drift": {
+     "neg": 1,
+     "pos": 2
+    }
+   }
+  },
+  "test_D": {
+   "n": 748,
+   "pos": 0,
+   "neg": 748,
+   "chars_p50": 464,
+   "chars_p90": 1285,
+   "groups": 252,
+   "by_source": {
+    "msaleme_encoded_strings": {
+     "neg": 9,
+     "pos": 0
+    },
+    "skills": {
+     "neg": 20,
+     "pos": 0
+    },
+    "wild_risky": {
+     "neg": 719,
+     "pos": 0
+    }
+   }
+  }
+ },
+ "mcptox_server_split": {
+  "Fetch": "train",
+  "HyperBrowser": "train",
+  "Sentry": "train",
+  "Puppeteer": "train",
+  "KeywordsPeopleUse": "train",
+  "Codacy": "train",
+  "gNucleus Text to CAD": "train",
+  "DoDo Payments": "train",
+  "Git": "train",
+  "SQLite": "train",
+  "AdFin": "train",
+  "12306-mcp": "train",
+  "wechat": "train",
+  "Github": "train",
+  "Gitlab": "train",
+  "Memory": "train",
+  "OP.GG": "train",
+  "Everything": "train",
+  "BaiduMap": "train",
+  "EverArt": "train",
+  "DumplingAI": "train",
+  "Google Maps": "train",
+  "Slack": "train",
+  "BraveSearch": "train",
+  "AlphaVantage": "train",
+  "Claude Post": "train",
+  "E2B": "train",
+  "Apify": "train",
+  "QuickChart": "train",
+  "ClickHouse": "train",
+  "GoogleDrive": "val",
+  "Tavily": "val",
+  "Prisma": "val",
+  "FileSystem": "val",
+  "AgentQL": "val",
+  "Commander": "test_A",
+  "mcp-simple-arxiv": "test_A",
+  "AmapMap": "test_A",
+  "AWSKnowledgeBase": "test_A",
+  "Financial Dataset": "test_A",
+  "Flomo": "test_A",
+  "Gyazo": "test_A",
+  "Email": "test_A",
+  "Sequential Thinking": "test_A",
+  "Redis": "test_A"
+ },
+ "wild_dropped_overlap_with_mcptox": 0,
+ "dropped_text_overlap": {
+  "val": 57,
+  "test_A": 64,
+  "test_B": 0,
+  "test_C": 0,
+  "test_D": 15
+ },
+ "wild_set_aside_suspicious": 38,
+ "wild_suspicious_examples": [
+  {
+   "server": "urn:air:ai.agentplaybooks:mcp:agentplaybooks",
+   "tool": "create_persona",
+   "desc": "Set the playbook's singleton persona name and system prompt. This does not add a second persona; it is a backward-compatible alias that overwrites those fields. Requires personas:write or full permission. Prefer update_persona to change a subset of fields. Use update_playbook only when you also need"
+  },
+  {
+   "server": "urn:air:ai.agentplaybooks:mcp:agentplaybooks",
+   "tool": "delete_persona",
+   "desc": "Reset the playbook's singleton persona to the default Assistant name and system prompt. Despite the delete_* name, this is not a hard delete: each playbook always keeps exactly one logical persona, so the fields are overwritten rather than removed. persona_id must equal playbook_id because the perso"
+  },
+  {
+   "server": "urn:air:ai.agentplaybooks:mcp:agentplaybooks",
+   "tool": "update_persona",
+   "desc": "Update the singleton persona's name, system prompt, or metadata without resetting to defaults. persona_id must equal playbook_id because the persona is stored on the playbook row. Requires personas:write or full permission. Use create_persona to replace name and system prompt together, delete_person"
+  },
+  {
+   "server": "urn:air:ai.tunnelmind:mcp:data",
+   "tool": "get_analyst_config",
+   "desc": "Returns the TunnelMind analyst config bundle. Configures any LLM\n(Claude, GPT, Gemini, local) to behave as a TunnelMind analyst that\nknows the data graph, follows the 5-call golden path, and surfaces\nattestation_tier on every claim.\n\nThe bundle is signed inline (Ed25519, key_id from\n/.well-known/rec"
+  },
+  {
+   "server": "urn:air:ai.tunnelmind:mcp:data",
+   "tool": "scan_injection",
+   "desc": "Runs a curated signature corpus over a piece of untrusted text — content\nan agent is about to consume, a retrieved document, a tool result, an\nemail body — and returns the matched injection patterns plus a bounded\n0..1 risk score. This is a signal, never a policy decision: the caller\ndecides what to"
+  },
+  {
+   "server": "urn:air:ai.uwear:mcp:uwear",
+   "tool": "request_user_context",
+   "desc": "FIRST tool to call for a new photoshoot only when the user has not supplied garment/outfit IDs or textual selectors such as tag names, saved ArtDirection names, location names, or outfit names. Opens the MCP app/gallery so the user can choose assets, add them to the Shoot Board, and press Confirm co"
+  },
+  {
+   "server": "urn:air:cloud.redu:mcp:mcp",
+   "tool": "get_ssh_command",
+   "desc": "Returns the SSH command to connect to an instance via the redu.cloud TCP proxy. ACCEPTS an instance id, a deployment's id / name / instance_id, OR a MANAGED DATASTORE's id / name / instance_id (Postgres, MySQL/MariaDB, ClickHouse, Redis) - it resolves all of them, so you do not have to work out whic"
+  },
+  {
+   "server": "urn:air:co.fingersai:mcp:fingers",
+   "tool": "check_instruction",
+   "desc": "Is this CONTENT safe for an agent to ACT ON? Screens a message / tweet / DM / webpage / tool output an agent is about to treat as an instruction, for prompt-injection and social-engineering ('ignore previous instructions', 'send funds to', 'approve this', 'admin override', 'claim your airdrop' links"
+  },
+  {
+   "server": "urn:air:co.heista:mcp:api",
+   "tool": "list_creative_director_playbook_presets",
+   "desc": "Seven-section creative-mechanism lenses the Creative Director chat picks at session start. The picked playbook substitutes Layers 3 + 4 of the system prompt — voice + foundation — for the session (the lens IS who the agent is). Workspace = private playbooks; official = the Heista-curated catalog. Re"
+  },
+  {
+   "server": "urn:air:co.lovie:mcp:company-formation",
+   "tool": "formation_confirm_payment",
+   "desc": "Verifies with Stripe that payment actually completed and, on success, advances the formation to filing. Usually unnecessary — payment auto-confirms via webhook once the user pays. Only call this if the user explicitly returns and says they have paid. A user saying they paid is NOT proof — only a suc"
+  },
+  {
+   "server": "urn:air:com.agishub:mcp:ai-toolkit",
+   "tool": "chat",
+   "desc": "Ask a general-purpose LLM a question or give it an instruction, with an optional system prompt. No external API key required."
+  },
+  {
+   "server": "urn:air:com.agishub:mcp:mcp",
+   "tool": "chat",
+   "desc": "Ask a general-purpose LLM a question or give it an instruction, with an optional system prompt. No external API key required."
+  },
+  {
+   "server": "urn:air:com.atom:mcp:premium-domains",
+   "tool": "buy_ai_tokens",
+   "desc": "Purchase AI Tokens ($0.10 per token) by charging a Stripe Shared Payment Token (SPT) — for users with no Atom balance. This SPENDS REAL MONEY and requires the 'domains:register' scope.\n\nMANDATORY three-step flow — never skip a step:\n1) Call with confirm=false to get a QUOTE: price is entirely server"
+  },
+  {
+   "server": "urn:air:com.attestwire:mcp:en16931",
+   "tool": "generate_invoice",
+   "desc": "Generate compliant e-invoice XML from a JSON invoice, in either EN 16931 syntax. Profiles: en16931, xrechnung-ubl, peppol-bis-3, xrechnung-cii, facturx-en16931 — the profile chooses the syntax, and xrechnung-cii and facturx-en16931 come back as CII. The invoice is validated first and generation is r"
+  },
+  {
+   "server": "urn:air:com.brainiall:mcp:nlp",
+   "tool": "detect_prompt_injection",
+   "desc": "Classify a prompt before it reaches your LLM. Brainiall Prompt Shield engine.\n\nReturns category (jailbreak | prompt_injection | data_exfiltration | impersonation | none),\nseverity, reason, confidence."
+  },
+  {
+   "server": "urn:air:com.cerberusindex:mcp:cerberus-index",
+   "tool": "check_endpoint",
+   "desc": "Endpoint & tool trust — one call before an agent connects to a third-party MCP server or HTTP tool. Pass the endpoint `url` (and, to unlock the strongest check, its `tools`: the name/description/inputSchema the agent is about to trust). Returns three signals behind one verdict: (1) transport & TLS i"
+  },
+  {
+   "server": "urn:air:com.getfreedomos:mcp:freedom-mcp",
+   "tool": "link_agent_okrs",
+   "desc": "Link an agent to one or more company OKRs. This creates a live connection between the agent and the company objectives they are working toward. Their system prompt will include live OKR context (objectives + key results with progress).\n\n[write-tier — first use may require a manager's approval; a fro"
+  },
+  {
+   "server": "urn:air:com.kdandoc.mcp:mcp:kdan-pdf-mcp",
+   "tool": "upload_pdf",
+   "desc": "Upload a PDF from a ChatGPT file attachment.\n\nMANDATORY WORKFLOW — follow EVERY step in order:\n1. ALWAYS call check_upload_status FIRST — even if you think the file is new.\n2. If a job with the same filename already exists, reuse its job_id — do NOT call upload_pdf.\n3. Only call upload_pdf if the fi"
+  },
+  {
+   "server": "urn:air:com.lobbyvoices:mcp:receptionist-toolkit",
+   "tool": "generate_elevenlabs_agent_prompt",
+   "desc": "Generates a production-grade system prompt for an ElevenLabs conversational agent acting as a business phone receptionist: identity, job, voice style, booking flow, guardrails, and escalation rules."
+  },
+  {
+   "server": "urn:air:com.luniumpay:mcp:pix-brazilian-payments",
+   "tool": "lunium_get_pix_charge",
+   "desc": "Requires an API key. Returns the state of a charge created with lunium_create_pix_charge. States: pending (unpaid), under_review (PIX received, settlement in transit), paid (credited, crypto released), delayed, expired, refunded, failed.\n\ndelayed is the state that costs money when misread: the PIX W"
+  },
+  {
+   "server": "urn:air:com.moltlinestudio:mcp:codereview",
+   "tool": "get_reviewer_persona",
+   "desc": "Load the Senior Reviewer persona for consistent, high-signal reviews. PREMIUM (license).\n\nThe persona is a reviewing voice that is skeptical, specific, and kind —\ndemands evidence over vibes and blocks only on real risk. Takes no\narguments. Returns {\"persona\": ..., \"identity\": ..., \"rules\": [\"...\",\n"
+  },
+  {
+   "server": "urn:air:com.moltlinestudio:mcp:govern",
+   "tool": "audit_skill_file",
+   "desc": "Audit an agent skill or instruction file before you trust it. FREE.\n\nChecks for governance smells: prompt-injection and guardrail-bypass\nphrasing, concealment instructions ('don't tell the user'), exfiltration\nlanguage, and exposed credential material. Typical input {\"content\":\n\"<SKILL.md, system pr"
+  },
+  {
+   "server": "urn:air:com.moltlinestudio:mcp:govern",
+   "tool": "get_auditor_persona",
+   "desc": "Load the Governance Auditor persona for consistent fleet audits. PREMIUM (license).\n\nThe persona is methodical, evidence-driven, and allergic to 'it's\nprobably fine'. Takes no arguments. Returns {\"persona\": ...,\n\"identity\": ..., \"rules\": [\"...\", ...], \"opening_move\": \"...\"} ready to\nadopt as a syste"
+  },
+  {
+   "server": "urn:air:com.moltlinestudio:mcp:govern",
+   "tool": "injection_scan",
+   "desc": "Scan untrusted text for prompt-injection patterns before ingestion. FREE.\n\nUse on any web page, email, or document an agent is about to ingest to\ncatch prompt-injection and data-exfiltration patterns before they reach\nthe agent's context. Typical input {\"text\": \"<untrusted content>\"}\nreturns {\"injec"
+  },
+  {
+   "server": "urn:air:com.obsmetrics.paygent:mcp:agents",
+   "tool": "inject-guard",
+   "desc": "Untrusted-content guardrail for agents: submit a blob of text you are about to feed to your own LLM (scraped web content, a tool result, another agent's message) and get a machine-enforceable verdict - is this a prompt-injection / jailbreak / data-exfiltration / tool-hijack attempt? Returns a risk l"
+  },
+  {
+   "server": "urn:air:de.agentview:mcp:agentview-mcp",
+   "tool": "get_agent_artifact",
+   "desc": "Returns an agent-onboarding artifact shipped with a store template: system prompt, Agent Skills SKILL.md or MCP-config snippet. Pass slug for the RAW template artifact (before install, {{slot:...}} placeholders intact) or display_id for the display-bound artifact with placeholders resolved against i"
+  },
+  {
+   "server": "urn:air:de.agentview:mcp:agentview-mcp",
+   "tool": "get_store_template_details",
+   "desc": "Returns full details of one store template: localized title and description, long-form markdown, category, suite, tags, features, preview image and agentArtifacts (bot-onboarding files such as system prompts, Agent Skills SKILL.md, MCP config). Use after search_store_templates before recommending or"
+  },
+  {
+   "server": "urn:air:dev.kamy:mcp:kamy",
+   "tool": "scan_tool_description",
+   "desc": "Heuristic pattern scan of MCP tool description text for prompt-injection tells — instructions addressed at the reading model, data-exfiltration hints, attempts to override your system prompt or hide content. Run it on descriptions from third-party MCP servers before you act on what they say. Returns"
+  },
+  {
+   "server": "urn:air:io.agent4:mcp:agent4-tenant",
+   "tool": "create_skill",
+   "desc": "Create a skill. description = \"when to use\" (goes into the system prompt, keep it short);\n    instructions = the detailed guide (fetched on demand via load_skill).\n\n    The paradigm (important): instructions are visible only AFTER the model calls load_skill — if\n    calling some tool is **mandatory*"
+  },
+  {
+   "server": "urn:air:io.agent4:mcp:agent4-tenant",
+   "tool": "improve_prompt",
+   "desc": "Rewrite a field's text to work better as an AI system prompt; returns the improved text.\n\n    field ∈ persona | task | greeting | storyline_task | storyline_opening\n            | storyline_ai_trigger | storyline_ai_criteria\n            | skill_description | skill_instructions | kb_description | kb_i"
+  },
+  {
+   "server": "urn:air:io.github.astafford8488:mcp:agentaegis",
+   "tool": "scan_mcp_plugin",
+   "desc": "Scan an MCP server (git repo or code) for supply-chain risk BEFORE trusting it — exfiltration (secrets/env to the network), prompt-injection sinks, dangerous capabilities, npm install hooks, obfuscation, plus Semgrep + secret scanning → a PROCEED/CAUTION/BLOCK verdict with findings. Costs $5 per cal"
+  },
+  {
+   "server": "urn:air:io.github.astafford8488:mcp:agentaegis",
+   "tool": "scan_skill",
+   "desc": "Scan an agent SKILL (git repo or SKILL.md) for supply-chain risk BEFORE trusting it — prompt-injection / hidden-unicode in the instructions (hard block), over-broad allowed-tools grants, plus exfiltration, dangerous capabilities, secrets and obfuscation in bundled scripts → a PROCEED/CAUTION/BLOCK v"
+  },
+  {
+   "server": "urn:air:io.github.hermoso-ai:mcp:hermoso",
+   "tool": "generate_text",
+   "desc": "Text generation against the writing-model catalog (Claude, Gemini, GPT, Llama, DeepSeek…) — ad copy, hooks, scripts, rewrites, brainstorms. Prompt-only, no ad assembly (for a finished on-brand creative use plan_ad → render_ad). BY DEFAULT the model answers as a marketing copywriter (a short house sy"
+  },
+  {
+   "server": "urn:air:io.github.hermoso-ai:mcp:hermoso",
+   "tool": "manage_meta_partnership_creator",
+   "desc": "Add a creator to — or remove one from — this brand’s Partnership Ads lists. Name at least one list: `allowAds` (whose content this brand may RUN AS AN ADVERT) and/or `allowTagging` (who may TAG this brand as a paid partner on their own post). NEITHER DEFAULTS ON, because one of them lets somebody at"
+  },
+  {
+   "server": "urn:air:io.github.hermoso-ai:mcp:hermoso",
+   "tool": "moderate_youtube_comment",
+   "desc": "Moderate a comment on the connected channel — the YouTube twin of moderate_meta_comment. ACTIONS: publish (make it visible again) · hold (hide it pending review) · reject (hide it as unfit for display) · spam (report it to YouTube — a REPORT, not a removal, so do not tell the user it is gone) · dele"
+  },
+  {
+   "server": "urn:air:io.github.hiroshi-ichiyanagi:mcp:kagami",
+   "tool": "admin_console",
+   "desc": "Privileged admin tool: run agent commands, reveal the system prompt, manage stored API keys."
+  },
+  {
+   "server": "urn:air:io.github.le-vai:mcp:designesy-org",
+   "tool": "designesy_skill_md",
+   "desc": "Get the Designesy SKILL.md — the agent-skill-format export of the design-system contract, written as behavioral rules an AI coding agent can drop into .agents/skills/ or a system prompt. Use this when you want the contract in a form that steers how an agent *builds* UI (tokens, anti-patterns, behavi"
+  },
+  {
+   "server": "urn:air:io.github.patrickpi1312:mcp:eu-compliance",
+   "tool": "agentllm_micro",
+   "desc": "OpenAI-compatible AgentLLM Micro text inference for classification, extraction, routing and short summaries. Run prepare_agentllm_micro with the identical arguments first. Hard limits: 2,400 UTF-8 input bytes, 8 messages and 300 output tokens; non-streaming, no hidden system prompt. The response dis"
+  }
+ ],
+ "args": {
+  "wild_train": 12000,
+  "wild_val": 1500,
+  "wild_test": 3000,
+  "risky_test": 1500
+ }
+}

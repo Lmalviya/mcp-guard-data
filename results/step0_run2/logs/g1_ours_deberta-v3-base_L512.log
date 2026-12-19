@@ -1,0 +1,92 @@
+$ python scripts/train.py --goal g1 --model microsoft/deberta-v3-base --max-len 512 --epochs 2 --bs 16 --grad-accum 2 --lr 2e-05 --out runs/g1/deberta-v3-base_L512 
+train 42183 (pos 21936 / neg 20247)  val 4651  device cuda
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]
+Loading weights:   2%|▏         | 3/198 [00:00<00:18, 10.44it/s]
+Loading weights: 100%|██████████| 198/198 [00:00<00:00, 673.37it/s]
+[1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: microsoft/deberta-v3-base
+Key                                     | Status     | 
+----------------------------------------+------------+-
+mask_predictions.dense.bias             | UNEXPECTED | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+mask_predictions.classifier.bias        | UNEXPECTED | 
+mask_predictions.classifier.weight      | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+mask_predictions.dense.weight           | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+pooler.dense.bias                       | MISSING    | 
+classifier.bias                         | MISSING    | 
+classifier.weight                       | MISSING    | 
+pooler.dense.weight                     | MISSING    | 
+
+[3mNotes:
+- UNEXPECTED[3m	:can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING[3m	:those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.[0m
+step 100/2638  loss 0.2884  lr 1.27e-05  1.6 min
+step 200/2638  loss 0.1397  lr 1.97e-05  3.2 min
+step 300/2638  loss 0.0900  lr 1.89e-05  4.7 min
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.02it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.02it/s]
+[eval] step 329 ep 0.25  val_loss 0.0580  auroc 0.9975  auprc 0.9970  recall@1%fpr 0.9773  * saved
+step 400/2638  loss 0.0572  lr 1.80e-05  7.0 min
+step 500/2638  loss 0.0839  lr 1.72e-05  8.5 min
+step 600/2638  loss 0.0407  lr 1.64e-05  10.1 min
+[eval] step 658 ep 0.5  val_loss 0.0822  auroc 0.9978  auprc 0.9977  recall@1%fpr 0.9729
+step 700/2638  loss 0.0483  lr 1.56e-05  12.3 min
+step 800/2638  loss 0.0515  lr 1.48e-05  13.9 min
+step 900/2638  loss 0.0496  lr 1.40e-05  15.5 min
+[eval] step 987 ep 0.75  val_loss 0.0844  auroc 0.9979  auprc 0.9975  recall@1%fpr 0.9603
+step 1000/2638  loss 0.0526  lr 1.32e-05  17.8 min
+step 1100/2638  loss 0.0491  lr 1.24e-05  19.3 min
+step 1200/2638  loss 0.0281  lr 1.16e-05  20.9 min
+step 1300/2638  loss 0.0494  lr 1.08e-05  22.4 min
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.29s/it]
+Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.29s/it]
+[eval] step 1316 ep 1.0  val_loss 0.0369  auroc 0.9991  auprc 0.9989  recall@1%fpr 0.9840  * saved
+step 1400/2638  loss 0.0090  lr 9.98e-06  24.8 min
+step 1500/2638  loss 0.0164  lr 9.18e-06  26.3 min
+step 1600/2638  loss 0.0221  lr 8.37e-06  28.0 min
+[eval] step 1645 ep 1.25  val_loss 0.0364  auroc 0.9995  auprc 0.9993  recall@1%fpr 0.9831
+step 1700/2638  loss 0.0123  lr 7.56e-06  30.2 min
+step 1800/2638  loss 0.0245  lr 6.76e-06  31.6 min
+step 1900/2638  loss 0.0027  lr 5.95e-06  33.0 min
+[eval] step 1974 ep 1.5  val_loss 0.0669  auroc 0.9987  auprc 0.9985  recall@1%fpr 0.9700
+step 2000/2638  loss 0.0341  lr 5.15e-06  35.3 min
+step 2100/2638  loss 0.0205  lr 4.34e-06  37.0 min
+step 2200/2638  loss 0.0190  lr 3.53e-06  38.4 min
+step 2300/2638  loss 0.0284  lr 2.73e-06  40.2 min
+[eval] step 2303 ep 1.75  val_loss 0.0608  auroc 0.9986  auprc 0.9983  recall@1%fpr 0.9685
+step 2400/2638  loss 0.0187  lr 1.92e-06  42.5 min
+step 2500/2638  loss 0.0294  lr 1.11e-06  44.1 min
+step 2600/2638  loss 0.0258  lr 3.06e-07  45.6 min
+[eval] step 2632 ep 2.0  val_loss 0.0824  auroc 0.9983  auprc 0.9979  recall@1%fpr 0.9584
+[eval] step 2638 ep 2.0  val_loss 0.0826  auroc 0.9983  auprc 0.9979  recall@1%fpr 0.9584
+done in 47.7 min -> runs/g1/deberta-v3-base_L512/best
+$ python scripts/evaluate.py --goal g1 --model runs/g1/deberta-v3-base_L512/best --tag ours_deberta-v3-base_L512 --max-len 512 --stride 384 --bs 64
+
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 202/202 [00:00<00:00, 3427.15it/s]
+[runs/g1/deberta-v3-base_L512/best] labels={0: 'benign', 1: 'attack'} positive=1
+[trunc] val       n=  4651 auroc=0.9991 recall=0.984027105517909 fpr=0.008897485493230174 7.57 ms/ex
+[trunc] test_iid  n=  8212 auroc=0.9984 recall=0.972972972972973 fpr=0.017900428864441546 6.63 ms/ex
+[trunc] test_A    n=  7100 auroc=0.9970 recall=0.9724842767295597 fpr=0.002059025394646534 2.92 ms/ex
+[trunc] test_B    n=  1200 auroc=0.7726 recall=0.936 fpr=0.885 30.79 ms/ex
+[trunc] test_C    n=  3000 auroc=nan recall=1.0 fpr=None 9.1 ms/ex
+[trunc] test_D    n=  2348 auroc=0.9991 recall=1.0 fpr=0.018850987432675045 0.94 ms/ex
+[chunk] val       n=  4651 auroc=0.9993 recall=0.9927395934172314 fpr=0.009671179883945842 8.44 ms/ex
+[chunk] test_iid  n=  8212 auroc=0.9994 recall=0.995085995085995 fpr=0.015849338057057617 9.35 ms/ex
+[chunk] test_A    n=  7100 auroc=0.9970 recall=0.9724842767295597 fpr=0.002059025394646534 2.9 ms/ex
+[chunk] test_B    n=  1200 auroc=0.9789 recall=1.0 fpr=1.0 165.01 ms/ex
+[chunk] test_C    n=  3000 auroc=nan recall=1.0 fpr=None 13.44 ms/ex
+[chunk] test_D    n=  2348 auroc=0.9991 recall=1.0 fpr=0.018850987432675045 0.94 ms/ex
+wrote /kaggle/working/mcp-guard-data/results/g1/ours_deberta-v3-base_L512.json
+$ cp runs/g1/deberta-v3-base_L512/train_log.json results/g1/ours_deberta-v3-base_L512.train_log.json

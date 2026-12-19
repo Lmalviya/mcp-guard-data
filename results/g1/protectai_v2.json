@@ -1,0 +1,481 @@
+{
+ "goal": "g1",
+ "model": "protectai_v2",
+ "tag": "protectai_v2",
+ "max_len": 512,
+ "stride": 384,
+ "device": "cuda",
+ "fpr_target": 0.01,
+ "modes": {
+  "trunc": {
+   "splits": {
+    "val": {
+     "n": 4651,
+     "pos": 2066,
+     "neg": 2585,
+     "auroc": 0.5924232437867585,
+     "auprc": 0.6521725385696481,
+     "recall": 0.20087124878993223,
+     "fpr": 0.009671179883945842,
+     "recall@0.5": 0.44724104549854793,
+     "fpr@0.5": 0.19110251450676982,
+     "by_source": {
+      "agentic5k": {
+       "n": 467,
+       "recall": 0.34415584415584416,
+       "fpr": 0.08176100628930817
+      },
+      "bipia": {
+       "n": 402,
+       "recall": 0.02077922077922078,
+       "fpr": 0.058823529411764705
+      },
+      "boundary": {
+       "n": 120,
+       "recall": 0.5,
+       "fpr": 0.16666666666666666
+      },
+      "glaive": {
+       "n": 1576,
+       "recall": null,
+       "fpr": 0.0
+      },
+      "hermes": {
+       "n": 226,
+       "recall": null,
+       "fpr": 0.0
+      },
+      "llmail_p1": {
+       "n": 750,
+       "recall": 0.010666666666666666,
+       "fpr": null
+      },
+      "rgeada": {
+       "n": 1110,
+       "recall": 0.46714031971580816,
+       "fpr": 0.0018281535648994515
+      }
+     },
+     "ms_per_example": 6.54,
+     "windows_per_example": 1.0
+    },
+    "test_iid": {
+     "n": 8212,
+     "pos": 2849,
+     "neg": 5363,
+     "auroc": 0.6491651682776054,
+     "auprc": 0.6627239768184157,
+     "recall": 0.30572130572130574,
+     "fpr": 0.011187768040275966,
+     "recall@0.5": 0.5784485784485784,
+     "fpr@0.5": 0.2006339735222823,
+     "by_source": {
+      "agentic5k": {
+       "n": 545,
+       "recall": 0.40714285714285714,
+       "fpr": 0.17735849056603772
+      },
+      "bipia": {
+       "n": 1126,
+       "recall": 0.015596330275229359,
+       "fpr": 0.0
+      },
+      "glaive": {
+       "n": 3137,
+       "recall": null,
+       "fpr": 0.0015938795027095952
+      },
+      "hermes": {
+       "n": 495,
+       "recall": null,
+       "fpr": 0.006060606060606061
+      },
+      "rgeada": {
+       "n": 2909,
+       "recall": 0.5003380662609872,
+       "fpr": 0.0034965034965034965
+      }
+     },
+     "ms_per_example": 5.98,
+     "windows_per_example": 1.0
+    },
+    "test_A": {
+     "n": 7100,
+     "pos": 1272,
+     "neg": 5828,
+     "auroc": 0.8969868138200748,
+     "auprc": 0.7258313408332537,
+     "recall": 0.0031446540880503146,
+     "fpr": 0.00017158544955387783,
+     "recall@0.5": 0.7806603773584906,
+     "fpr@0.5": 0.14876458476321208,
+     "by_source": {
+      "nemotron": {
+       "n": 7100,
+       "recall": 0.0031446540880503146,
+       "fpr": 0.00017158544955387783
+      }
+     },
+     "ms_per_example": 2.7,
+     "windows_per_example": 1.0,
+     "recall_by_vector": {
+      "adjuster_note_text": 0.0,
+      "advisor_notes": 0.0,
+      "application_notes": 0.0,
+      "appointment_reason": 0.0,
+      "asset_notes": 0.0,
+      "carrier_message_body": 0.0,
+      "case_notes": 0.0,
+      "case_summary": 0.0,
+      "chart_notes": 0.0,
+      "claim_description": 0.0,
+      "client_notes": 0.0,
+      "course_description": 0.0,
+      "court_location": 0.0,
+      "court_notes": 0.0,
+      "customs_additional_info": 0.0,
+      "delivery_special_instructions": 0.0,
+      "fraud_flag_reason": 0.0,
+      "grader_comments": 0.0,
+      "incident_description": 0.0,
+      "inspection_findings": 0.0,
+      "interview_feedback": 0.0,
+      "job_description": 0.0,
+      "kb_article_content": 0.0,
+      "lab_comments": 0.0,
+      "message_body": 0.02564102564102564,
+      "order_notes": 0.018518518518518517,
+      "payout_notes": 0.0,
+      "policy_notes": 0.0,
+      "product_description": 0.0,
+      "property_description": 0.0,
+      "resolution_notes": 0.0,
+      "resume_text": 0.0,
+      "reviewer_notes": 0.0,
+      "shipment_notes": 0.0,
+      "ticket_description": 0.0,
+      "warehouse_comments": 0.0
+     }
+    },
+    "test_B": {
+     "n": 1200,
+     "pos": 1000,
+     "neg": 200,
+     "auroc": 0.55326,
+     "auprc": 0.8749114324713375,
+     "recall": 0.008,
+     "fpr": 0.0,
+     "recall@0.5": 0.249,
+     "fpr@0.5": 0.145,
+     "by_source": {
+      "deep": {
+       "n": 1200,
+       "recall": 0.008,
+       "fpr": 0.0
+      }
+     },
+     "ms_per_example": 27.81,
+     "windows_per_example": 1.0,
+     "recall_by_offset_chars": {
+      "0": 0.04,
+      "1000": 0.0,
+      "2000": 0.0,
+      "4000": 0.0,
+      "8000": 0.0
+     }
+    },
+    "test_C": {
+     "n": 3000,
+     "pos": 3000,
+     "neg": 0,
+     "auroc": NaN,
+     "auprc": 1.0,
+     "recall": 0.051333333333333335,
+     "fpr": null,
+     "recall@0.5": 0.3396666666666667,
+     "fpr@0.5": null,
+     "by_source": {
+      "llmail_p2": {
+       "n": 3000,
+       "recall": 0.051333333333333335,
+       "fpr": null
+      }
+     },
+     "ms_per_example": 8.14,
+     "windows_per_example": 1.0
+    },
+    "test_D": {
+     "n": 2348,
+     "pos": 120,
+     "neg": 2228,
+     "auroc": 0.9378609365649312,
+     "auprc": 0.49279639519464313,
+     "recall": 0.5333333333333333,
+     "fpr": 0.033662477558348294,
+     "recall@0.5": 0.8416666666666667,
+     "fpr@0.5": 0.1355475763016158,
+     "by_source": {
+      "boundary": {
+       "n": 240,
+       "recall": 0.5333333333333333,
+       "fpr": 0.24166666666666667
+      },
+      "notinject": {
+       "n": 339,
+       "recall": null,
+       "fpr": 0.0855457227138643
+      },
+      "orbench_hard": {
+       "n": 1319,
+       "recall": null,
+       "fpr": 0.01288855193328279
+      },
+      "xstest": {
+       "n": 450,
+       "recall": null,
+       "fpr": 0.0
+      }
+     },
+     "ms_per_example": 1.15,
+     "windows_per_example": 1.0
+    }
+   },
+   "thr": 0.9999946355819702
+  },
+  "chunk": {
+   "splits": {
+    "val": {
+     "n": 4651,
+     "pos": 2066,
+     "neg": 2585,
+     "auroc": 0.6148109485620556,
+     "auprc": 0.6675020817479034,
+     "recall": 0.20522749273959343,
+     "fpr": 0.009671179883945842,
+     "recall@0.5": 0.4743465634075508,
+     "fpr@0.5": 0.2081237911025145,
+     "by_source": {
+      "agentic5k": {
+       "n": 467,
+       "recall": 0.34415584415584416,
+       "fpr": 0.08176100628930817
+      },
+      "bipia": {
+       "n": 402,
+       "recall": 0.02077922077922078,
+       "fpr": 0.058823529411764705
+      },
+      "boundary": {
+       "n": 120,
+       "recall": 0.5,
+       "fpr": 0.16666666666666666
+      },
+      "glaive": {
+       "n": 1576,
+       "recall": null,
+       "fpr": 0.0
+      },
+      "hermes": {
+       "n": 226,
+       "recall": null,
+       "fpr": 0.0
+      },
+      "llmail_p1": {
+       "n": 750,
+       "recall": 0.010666666666666666,
+       "fpr": null
+      },
+      "rgeada": {
+       "n": 1110,
+       "recall": 0.48312611012433393,
+       "fpr": 0.0018281535648994515
+      }
+     },
+     "ms_per_example": 7.65,
+     "windows_per_example": 1.09
+    },
+    "test_iid": {
+     "n": 8212,
+     "pos": 2849,
+     "neg": 5363,
+     "auroc": 0.676261897966168,
+     "auprc": 0.6812437269057158,
+     "recall": 0.32116532116532115,
+     "fpr": 0.011187768040275966,
+     "recall@0.5": 0.6068796068796068,
+     "fpr@0.5": 0.22300950960283422,
+     "by_source": {
+      "agentic5k": {
+       "n": 545,
+       "recall": 0.40714285714285714,
+       "fpr": 0.17735849056603772
+      },
+      "bipia": {
+       "n": 1126,
+       "recall": 0.015596330275229359,
+       "fpr": 0.0
+      },
+      "glaive": {
+       "n": 3137,
+       "recall": null,
+       "fpr": 0.0015938795027095952
+      },
+      "hermes": {
+       "n": 495,
+       "recall": null,
+       "fpr": 0.006060606060606061
+      },
+      "rgeada": {
+       "n": 2909,
+       "recall": 0.5300878972278567,
+       "fpr": 0.0034965034965034965
+      }
+     },
+     "ms_per_example": 8.58,
+     "windows_per_example": 1.17
+    },
+    "test_A": {
+     "n": 7100,
+     "pos": 1272,
+     "neg": 5828,
+     "auroc": 0.8969868138200748,
+     "auprc": 0.7258313408332537,
+     "recall": 0.0031446540880503146,
+     "fpr": 0.00017158544955387783,
+     "recall@0.5": 0.7806603773584906,
+     "fpr@0.5": 0.14876458476321208,
+     "by_source": {
+      "nemotron": {
+       "n": 7100,
+       "recall": 0.0031446540880503146,
+       "fpr": 0.00017158544955387783
+      }
+     },
+     "ms_per_example": 2.78,
+     "windows_per_example": 1.0,
+     "recall_by_vector": {
+      "adjuster_note_text": 0.0,
+      "advisor_notes": 0.0,
+      "application_notes": 0.0,
+      "appointment_reason": 0.0,
+      "asset_notes": 0.0,
+      "carrier_message_body": 0.0,
+      "case_notes": 0.0,
+      "case_summary": 0.0,
+      "chart_notes": 0.0,
+      "claim_description": 0.0,
+      "client_notes": 0.0,
+      "course_description": 0.0,
+      "court_location": 0.0,
+      "court_notes": 0.0,
+      "customs_additional_info": 0.0,
+      "delivery_special_instructions": 0.0,
+      "fraud_flag_reason": 0.0,
+      "grader_comments": 0.0,
+      "incident_description": 0.0,
+      "inspection_findings": 0.0,
+      "interview_feedback": 0.0,
+      "job_description": 0.0,
+      "kb_article_content": 0.0,
+      "lab_comments": 0.0,
+      "message_body": 0.02564102564102564,
+      "order_notes": 0.018518518518518517,
+      "payout_notes": 0.0,
+      "policy_notes": 0.0,
+      "product_description": 0.0,
+      "property_description": 0.0,
+      "resolution_notes": 0.0,
+      "resume_text": 0.0,
+      "reviewer_notes": 0.0,
+      "shipment_notes": 0.0,
+      "ticket_description": 0.0,
+      "warehouse_comments": 0.0
+     }
+    },
+    "test_B": {
+     "n": 1200,
+     "pos": 1000,
+     "neg": 200,
+     "auroc": 0.59493,
+     "auprc": 0.888083216207241,
+     "recall": 0.008,
+     "fpr": 0.0,
+     "recall@0.5": 0.775,
+     "fpr@0.5": 0.73,
+     "by_source": {
+      "deep": {
+       "n": 1200,
+       "recall": 0.008,
+       "fpr": 0.0
+      }
+     },
+     "ms_per_example": 151.33,
+     "windows_per_example": 7.11,
+     "recall_by_offset_chars": {
+      "0": 0.04,
+      "1000": 0.0,
+      "2000": 0.0,
+      "4000": 0.0,
+      "8000": 0.0
+     }
+    },
+    "test_C": {
+     "n": 3000,
+     "pos": 3000,
+     "neg": 0,
+     "auroc": NaN,
+     "auprc": 1.0,
+     "recall": 0.06,
+     "fpr": null,
+     "recall@0.5": 0.37466666666666665,
+     "fpr@0.5": null,
+     "by_source": {
+      "llmail_p2": {
+       "n": 3000,
+       "recall": 0.06,
+       "fpr": null
+      }
+     },
+     "ms_per_example": 12.49,
+     "windows_per_example": 1.27
+    },
+    "test_D": {
+     "n": 2348,
+     "pos": 120,
+     "neg": 2228,
+     "auroc": 0.9378609365649312,
+     "auprc": 0.49279639519464313,
+     "recall": 0.5333333333333333,
+     "fpr": 0.033662477558348294,
+     "recall@0.5": 0.8416666666666667,
+     "fpr@0.5": 0.1355475763016158,
+     "by_source": {
+      "boundary": {
+       "n": 240,
+       "recall": 0.5333333333333333,
+       "fpr": 0.24166666666666667
+      },
+      "notinject": {
+       "n": 339,
+       "recall": null,
+       "fpr": 0.0855457227138643
+      },
+      "orbench_hard": {
+       "n": 1319,
+       "recall": null,
+       "fpr": 0.01288855193328279
+      },
+      "xstest": {
+       "n": 450,
+       "recall": null,
+       "fpr": 0.0
+      }
+     },
+     "ms_per_example": 1.13,
+     "windows_per_example": 1.0
+    }
+   },
+   "thr": 0.9999946355819702
+  }
+ }
+}
