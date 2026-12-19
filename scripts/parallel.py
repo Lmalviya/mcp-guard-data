@@ -56,7 +56,7 @@ def run(jobs, gpus=None, logdir="logs", show=SHOW, step_every=200):
                 return
             t0 = time.time(); j.status = "running"
             say(tag, f"START {j.name}")
-            log = open(Path(logdir) / f"{j.name}.log", "w")
+            log = open(Path(logdir) / f"{j.name}.log", "w", buffering=1)   # line-buffered: tail -f works
             try:
                 for cmd in j.cmds:
                     log.write(f"$ {cmd}\n"); log.flush()

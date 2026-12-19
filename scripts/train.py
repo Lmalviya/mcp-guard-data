@@ -65,7 +65,8 @@ def main():
     ap.add_argument("--warmup", type=float, default=0.06)
     ap.add_argument("--weight-decay", type=float, default=0.01)
     ap.add_argument("--class-weight", choices=["inverse", "none"], default="inverse")
-    ap.add_argument("--evals-per-epoch", type=int, default=2)
+    ap.add_argument("--evals-per-epoch", type=int, default=4)
+    ap.add_argument("--log-every", type=int, default=20, help="optimizer steps between train-loss points")
     ap.add_argument("--limit-train", type=int, default=0, help="subsample train (smoke tests)")
     ap.add_argument("--limit-val", type=int, default=0)
     ap.add_argument("--seed", type=int, default=13)
@@ -102,13 +103,23 @@ def main():
     scaler = torch.amp.GradScaler("cuda", enabled=amp)
     eval_every = max(1, steps_per_epoch // a.evals_per_epoch)
 
-    best, history, step, t0 = None, [], 0, time.time()
+    best, history, curve, step, t0 = None, [], [], 0, time.time()
+    wn = w.cpu().numpy()
+
+    def save_log():
+        json.dump({"args": vars(a), "history": history, "train_curve": curve, "steps_per_epoch": steps_per_epoch,
+                   "total_steps": total, "train_size": len(train), "pos": npos, "neg": nneg,
+                   "class_weights": wn.tolist()}, open(out / "train_log.json", "w"), indent=1)
 
     def evaluate():
         nonlocal best
         s = predict(model, tok, val, a.bs * 2, a.max_len, device, amp)
         y = np.array([r["label"] for r in val])
         rep = binary_report(y, s)
+        p_true = np.clip(np.where(y == 1, s, 1 - s), 1e-7, 1)
+        nll = -np.log(p_true); wy = wn[y]
+        rep["loss"] = float((wy * nll).sum() / wy.sum())     # same class-weighted CE as the train loss
+        rep["loss_unweighted"] = float(nll.mean())
         rep.update(step=step, epoch=round(step / steps_per_epoch, 2), minutes=round((time.time() - t0) / 60, 1))
         history.append(rep)
         key = (rep["recall@1%fpr"], rep["auroc"])
@@ -116,7 +127,8 @@ def main():
         if best is None or key > best:
             best = key; tag = "  * saved"
             model.save_pretrained(out / "best"); tok.save_pretrained(out / "best")
-        print(f"[eval] step {step} ep {rep['epoch']}  auroc {rep['auroc']:.4f}  auprc {rep['auprc']:.4f}  "
+        save_log()
+        print(f"[eval] step {step} ep {rep['epoch']}  val_loss {rep['loss']:.4f}  auroc {rep['auroc']:.4f}  auprc {rep['auprc']:.4f}  "
               f"recall@1%fpr {rep['recall@1%fpr']:.4f}{tag}", flush=True)
         model.train()
 
@@ -139,9 +151,12 @@ def main():
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             scaler.step(opt); scaler.update(); opt.zero_grad(set_to_none=True); sched.step()
             step += 1
-            if step % 50 == 0:
-                print(f"step {step}/{total}  loss {run_loss / n:.4f}  lr {sched.get_last_lr()[0]:.2e}  "
-                      f"{(time.time() - t0) / 60:.1f} min", flush=True)
+            if step % a.log_every == 0:
+                curve.append({"step": step, "epoch": round(step / steps_per_epoch, 3), "loss": run_loss / n,
+                              "lr": sched.get_last_lr()[0]})
+                if step % (a.log_every * 5) == 0:
+                    print(f"step {step}/{total}  loss {run_loss / n:.4f}  lr {sched.get_last_lr()[0]:.2e}  "
+                          f"{(time.time() - t0) / 60:.1f} min", flush=True)
                 run_loss, n = 0.0, 0
             if step % eval_every == 0 or step == total:
                 evaluate()
@@ -151,8 +166,7 @@ def main():
     if not history or history[-1]["step"] != step:
         evaluate()
 
-    json.dump({"args": vars(a), "history": history, "train_size": len(train), "pos": npos, "neg": nneg},
-              open(out / "train_log.json", "w"), indent=1)
+    save_log()
     print(f"done in {(time.time() - t0) / 60:.1f} min -> {out / 'best'}")
 
 
