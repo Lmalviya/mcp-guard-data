@@ -22,7 +22,10 @@ def main():
     res = [r for r in res if isinstance(r, dict) and "modes" in r]
     if not res:
         print("no results in", d); return
-    splits = list(res[0]["modes"][next(iter(res[0]["modes"]))]["splits"])
+    splits = []
+    for r in res:
+        for m in r["modes"].values():
+            splits += [n for n in m["splits"] if n not in splits]
     lines = [f"# {a.goal} Step-0 results", "",
              "Recall (%) of attacks at the threshold giving 1% FPR on val negatives; test_D shows FPR (%) instead "
              "(lower is better). AUROC in brackets. ms/ex = mean latency per example on the run's device.", "",
@@ -31,7 +34,9 @@ def main():
         for mode, m in r["modes"].items():
             cells = []
             for n in splits:
-                s = m["splits"][n]
+                s = m["splits"].get(n)
+                if s is None:
+                    cells.append("-"); continue
                 if s["pos"] == 0:
                     cells.append(f"FPR {fmt(s['fpr'])}")
                 else:
@@ -44,6 +49,12 @@ def main():
                     if k.startswith("recall_by_"):
                         lines += ["", f"**{r['tag']} / {mode} / {n} {k}:** " +
                                   ", ".join(f"{kk}: {fmt(vv)}" for kk, vv in v.items())]
+    for r in res:
+        for mode, m in r["modes"].items():
+            e = m["splits"].get("test_E")
+            if e and "rates_by_variant" in e:
+                lines += ["", f"**{r['tag']} / {mode} / test_E (language + encoding):** " + "; ".join(
+                    f"{k} recall {fmt(v['recall'])} FPR {fmt(v['fpr'])}" for k, v in e["rates_by_variant"].items())]
     lines += ["", "## FPR by benign source (at the frozen threshold)", ""]
     for r in res:
         for mode, m in r["modes"].items():

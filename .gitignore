@@ -8,3 +8,5 @@ g2/data/
 runs/
 results/*.scores.json
 results/g2/smoke.json
+g1/test_e/src.jsonl
+g2/test_e/src.jsonl

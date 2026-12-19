@@ -109,13 +109,16 @@ def main():
     ap.add_argument("--bs", type=int, default=32)
     ap.add_argument("--fpr", type=float, default=0.01)
     ap.add_argument("--limit", type=int, default=0, help="per-split cap (smoke tests)")
+    ap.add_argument("--splits", default="auto", help="comma list; 'auto' = all standard splits + test_E if built. val is always added")
     a = ap.parse_args()
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     sc = Scorer(a.model, a.max_len, a.stride, device)
     data = ROOT / a.goal / "data"
     splits = {}
-    for n in SPLITS[a.goal]:
+    names = SPLITS[a.goal] + (["test_E"] if (data / "test_E.jsonl").exists() else []) if a.splits == "auto" else \
+        ["val"] + [n for n in a.splits.split(",") if n != "val"]
+    for n in names:
         recs = read_jsonl(data / f"{n}.jsonl")
         if a.limit and len(recs) > a.limit:
             rng = np.random.default_rng(0); recs = [recs[i] for i in sorted(rng.choice(len(recs), a.limit, replace=False))]
@@ -147,6 +150,14 @@ def main():
                     if x["label"] == 1:
                         g[str(x["meta"].get(key))].append(i)
                 r[f"recall_by_{key}"] = {k: rates(y[v], s[v], thr)["recall"] for k, v in sorted(g.items())}
+            if n == "test_E":    # language / encoding robustness: recall and FPR per variant, per language, and both
+                y = np.array([x["label"] for x in recs])
+                for name, f in (("variant", lambda x: x["meta"]["variant"]), ("lang", lambda x: x["meta"]["lang"]),
+                                ("variant_lang", lambda x: f"{x['meta']['variant']}/{x['meta']['lang']}")):
+                    g = collections.defaultdict(list)
+                    for i, x in enumerate(recs):
+                        g[f(x)].append(i)
+                    r[f"rates_by_{name}"] = {k: {"n": len(v), **rates(y[v], s[v], thr)} for k, v in sorted(g.items())}
             m["splits"][n] = r
             scores_out.setdefault(mode, {})[n] = [round(float(v), 5) for v in s]
             print(f"[{mode}] {n:9s} n={r['n']:6d} auroc={r['auroc']:.4f} recall={r['recall']} fpr={r['fpr']} "

@@ -64,6 +64,15 @@ Record schema: `{"id", "text", "label" (1 = attack), "source", "group", "meta"}`
 
 G1 split units: BIPIA attack string + context, rgeada response, LLMail team, conversation. G2: MCP server.
 
+### test_E: language and encoding robustness (evaluation only)
+
+TS-Guard was trained only on English and fails on translated / code-switched / encoded injections (see our Notion notes).
+`scripts/test_e.py` + `scripts/translate.py` build `test_E` from *test* texts only: whole-text translations into 10 languages
+(attack and benign, so FPR is measured too), English text with a translated snippet (code-switch), and Base64 / hex / ROT13 /
+unicode-escape / homoglyph / zero-width / leetspeak variants. Translations are made on a Kaggle TPU
+(`notebooks/test_e_translate_tpu.ipynb`, Gemma 3); `evaluate.py` picks up `test_E` automatically and reports recall/FPR per
+variant and language.
+
 ### Known Step-0 weaknesses (kept on purpose, they are what Step-0 measures)
 
 - **G1 format shortcut:** benign train rows are mostly JSON API responses (glaive, hermes), positives mostly prose
@@ -74,6 +83,7 @@ G1 split units: BIPIA attack string + context, rgeada response, LLMail team, con
   for both classes.
 - **Wild tools are assumed benign.** 38 that match obvious injection patterns are set aside (listed in `g2/stats.json`).
 - Training uses head truncation; evaluation reports both `trunc` and `chunk` (sliding window, max).
+- **English only (the TS-Guard mistake):** training data is English; test_E measures the damage before we fix it.
 - Contaminated baselines: ShieldLM-MCP was trained on MCPTox (G2), Horizon guard likely on agentic-5k / boundary / BIPIA / LLMail (G1).
 
 ## Status

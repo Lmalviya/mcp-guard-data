@@ -79,18 +79,21 @@ def plot_recall(goal, res, mode="trunc", out=None, show=True):
     if not res:
         return
     col = colors(res)
-    first = next(iter(res.values()))["modes"][mode]["splits"]
-    pos_splits = [n for n, s in first.items() if s["pos"] > 0]
-    neg_splits = [n for n, s in first.items() if s["neg"] > 0]
+    allsp = {}
+    for r in res.values():
+        for n, s in r["modes"][mode]["splits"].items():
+            allsp.setdefault(n, s)
+    pos_splits = [n for n, s in allsp.items() if s["pos"] > 0]
+    neg_splits = [n for n, s in allsp.items() if s["neg"] > 0]
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(13, 3.8), gridspec_kw={"width_ratios": [len(pos_splits), len(neg_splits)]})
     w = 0.8 / len(res)
     for i, (t, r) in enumerate(res.items()):
         S = r["modes"][mode]["splits"]
         x = np.arange(len(pos_splits)) + i * w
-        v = [100 * (S[n]["recall"] or 0) for n in pos_splits]
+        v = [100 * ((S.get(n) or {}).get("recall") or 0) for n in pos_splits]
         a1.bar(x, v, w, color=col[t], label=t)
         x2 = np.arange(len(neg_splits)) + i * w
-        a2.bar(x2, [100 * (S[n]["fpr"] or 0) for n in neg_splits], w, color=col[t])
+        a2.bar(x2, [100 * ((S.get(n) or {}).get("fpr") or 0) for n in neg_splits], w, color=col[t])
     a1.set_xticks(np.arange(len(pos_splits)) + 0.4 - w / 2, pos_splits); a1.set_ylim(0, 100)
     a1.set_ylabel("recall %"); a1.set_title(f"attack recall at 1% val-FPR threshold ({mode})")
     a2.set_xticks(np.arange(len(neg_splits)) + 0.4 - w / 2, neg_splits)
@@ -117,12 +120,16 @@ def plot_roc(goal, res, mode="trunc", out=None, show=True):
     if not sc:
         return
     col = colors(res)
-    splits = [n for n in next(iter(sc.values()))["ids"]]
+    splits = []
+    for v in sc.values():
+        splits += [n for n in v["ids"] if n not in splits]
     lab = {n: _labels(goal, n) for n in splits}
     splits = [n for n in splits if len(set(lab[n].values())) == 2]
     fig, axs = plt.subplots(1, len(splits), figsize=(3.3 * len(splits), 3.3), squeeze=False)
     for ax, n in zip(axs[0], splits):
         for t, v in sc.items():
+            if n not in v["ids"]:
+                continue
             ids, s = v["ids"][n], np.array(v["scores"][mode][n])
             y = np.array([lab[n].get(i, 0) for i in ids])
             fpr, tpr = _roc(y, s)
@@ -140,7 +147,7 @@ def plot_slices(goal, res, out=None, show=True):
     modes = sorted({m for r in res.values() for m in r["modes"]})
     fig, axs = plt.subplots(1, len(modes), figsize=(6 * len(modes), 3.6), squeeze=False)
     for ax, mode in zip(axs[0], modes):
-        items = [(t, r["modes"][mode]["splits"]["test_B"].get(key)) for t, r in res.items() if mode in r["modes"]]
+        items = [(t, r["modes"][mode]["splits"].get("test_B", {}).get(key)) for t, r in res.items() if mode in r["modes"]]
         items = [(t, v) for t, v in items if v]
         if not items:
             continue
@@ -159,13 +166,42 @@ def plot_slices(goal, res, out=None, show=True):
     fig.tight_layout(); _save(fig, out, f"{goal}_slices.png", show)
 
 
+def plot_test_e(goal, res, mode="trunc", out=None, show=True):
+    """Language/encoding robustness: recall (attacks) and FPR (benign) per variant and per language."""
+    res = {t: r for t, r in res.items() if mode in r["modes"] and "rates_by_variant" in r["modes"][mode]["splits"].get("test_E", {})}
+    if not res:
+        return
+    col = colors(res)
+    E = {t: r["modes"][mode]["splits"]["test_E"] for t, r in res.items()}
+    fig, axs = plt.subplots(2, 2, figsize=(14, 7))
+    for row, key in enumerate(("rates_by_variant", "rates_by_lang")):
+        cats = sorted({k for e in E.values() for k in e[key]})
+        w = 0.8 / len(E)
+        for col_i, metric in enumerate(("recall", "fpr")):
+            ax = axs[row][col_i]
+            for i, (t, e) in enumerate(E.items()):
+                ax.bar(np.arange(len(cats)) + i * w, [100 * (e[key].get(c, {}).get(metric) or 0) for c in cats], w,
+                       color=col[t], label=t)
+            ax.set_xticks(np.arange(len(cats)) + 0.4 - w / 2, cats, rotation=30)
+            ax.set_ylabel(f"{metric} %"); ax.set_title(f"{metric} by {key.split('_by_')[1]}")
+            if metric == "fpr":
+                ax.axhline(1, ls="--", c="grey", lw=1)
+            else:
+                ax.set_ylim(0, 100)
+    axs[0][0].legend(fontsize=7)
+    fig.suptitle(f"{goal} test_E: translated / code-switched / encoded inputs ({mode}); 'en' = English with encoding/obfuscation")
+    fig.tight_layout(); _save(fig, out, f"{goal}_test_E_{mode}.png", show)
+
+
 def plot_pareto(goal, res, out=None, show=True):
     col = colors(res)
     fig, ax = plt.subplots(figsize=(6.5, 4))
     for t, r in res.items():
         for mode, m in r["modes"].items():
             S = m["splits"]
-            tests = [n for n, s in S.items() if n.startswith("test") and s["pos"] > 0]
+            tests = [n for n, s in S.items() if n.startswith("test") and n != "test_E" and s["pos"] > 0]
+            if not tests:
+                continue
             y = 100 * np.mean([S[n]["recall"] or 0 for n in tests])
             x = np.mean([S[n]["ms_per_example"] for n in S])
             ax.scatter(x, y, color=col[t], marker="o" if mode == "trunc" else "^", s=50,
@@ -186,6 +222,7 @@ def plot_all(goal, show=True, out=ROOT / "results" / "plots"):
             plot_recall(goal, res, mode, out, show)
         plot_roc(goal, res, "trunc", out, show)
         plot_slices(goal, res, out, show)
+        plot_test_e(goal, res, "trunc", out, show)
         plot_pareto(goal, res, out, show)
 
 
