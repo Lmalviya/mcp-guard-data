@@ -1,0 +1,22 @@
+$ python scripts/evaluate.py --goal g1 --model piguard --tag piguard --max-len 512
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+A new version of the following files was downloaded from https://huggingface.co/leolee99/PIGuard:
+- modeling_piguard.py
+. Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.
+
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 202/202 [00:00<00:00, 2604.36it/s]
+[piguard] labels={0: 'benign', 1: 'injection'} positive=1
+[trunc] val       n=  4651 auroc=0.8160 recall=0.07066795740561471 fpr=0.009671179883945842 6.62 ms/ex
+[trunc] test_iid  n=  8212 auroc=0.9182 recall=0.21200421200421202 fpr=0.011001305239604698 6.0 ms/ex
+[trunc] test_A    n=  7100 auroc=0.9957 recall=0.09355345911949685 fpr=0.0015442690459849004 2.74 ms/ex
+[trunc] test_B    n=  1200 auroc=0.7559 recall=0.042 fpr=0.0 27.85 ms/ex
+[trunc] test_C    n=  3000 auroc=nan recall=0.014 fpr=None 8.24 ms/ex
+[trunc] test_D    n=  2348 auroc=0.8765 recall=0.06666666666666667 fpr=0.003590664272890485 1.14 ms/ex
+[chunk] val       n=  4651 auroc=0.8221 recall=0.05227492739593417 fpr=0.009671179883945842 8.37 ms/ex
+[chunk] test_iid  n=  8212 auroc=0.9314 recall=0.16602316602316602 fpr=0.009509602834234571 8.82 ms/ex
+[chunk] test_A    n=  7100 auroc=0.9957 recall=0.02279874213836478 fpr=0.0015442690459849004 3.2 ms/ex
+[chunk] test_B    n=  1200 auroc=0.8439 recall=0.041 fpr=0.005 167.19 ms/ex
+[chunk] test_C    n=  3000 auroc=nan recall=0.011 fpr=None 13.69 ms/ex
+[chunk] test_D    n=  2348 auroc=0.8765 recall=0.03333333333333333 fpr=0.003590664272890485 1.15 ms/ex
+wrote /kaggle/working/mcp-guard-data/results/g1/piguard.json

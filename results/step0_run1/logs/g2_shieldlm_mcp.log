@@ -1,0 +1,17 @@
+$ python scripts/evaluate.py --goal g2 --model shieldlm_mcp --tag shieldlm_mcp --max-len 512
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 202/202 [00:00<00:00, 5391.20it/s]
+[shieldlm_mcp] labels={0: 'BENIGN', 1: 'INJECTION'} positive=1
+[trunc] val       n=  1527 auroc=0.9728 recall=0.24285714285714285 fpr=0.009608785175017159 5.83 ms/ex
+[trunc] test_A    n=  3263 auroc=0.8928 recall=0.02909090909090909 fpr=0.003681392235609103 2.89 ms/ex
+[trunc] test_B    n=  2325 auroc=0.8541 recall=0.10981818181818181 fpr=0.00631578947368421 9.55 ms/ex
+[trunc] test_C    n=    49 auroc=0.9959 recall=0.0 fpr=0.0 1.73 ms/ex
+[trunc] test_D    n=   748 auroc=nan recall=None fpr=0.012032085561497326 5.03 ms/ex
+[chunk] val       n=  1527 auroc=0.9698 recall=0.14285714285714285 fpr=0.009608785175017159 3.98 ms/ex
+[chunk] test_A    n=  3263 auroc=0.8906 recall=0.01818181818181818 fpr=0.002677376171352075 3.13 ms/ex
+[chunk] test_B    n=  2325 auroc=0.8888 recall=0.08 fpr=0.002105263157894737 13.73 ms/ex
+[chunk] test_C    n=    49 auroc=0.9959 recall=0.0 fpr=0.0 1.79 ms/ex
+[chunk] test_D    n=   748 auroc=nan recall=None fpr=0.004010695187165776 5.42 ms/ex
+wrote /kaggle/working/mcp-guard-data/results/g2/shieldlm_mcp.json

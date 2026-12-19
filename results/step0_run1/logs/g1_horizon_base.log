@@ -1,0 +1,20 @@
+$ python scripts/evaluate.py --goal g1 --model horizon_base --tag horizon_base --max-len 512
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Loading weights:   0%|          | 0/138 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 138/138 [00:00<00:00, 2802.39it/s]
+[horizon_base] labels={0: 'SAFE', 1: 'INJECTION'} positive=1
+Token indices sequence length is longer than the specified maximum sequence length for this model (10522 > 8192). Running this sequence through the model will result in indexing errors
+[trunc] val       n=  4651 auroc=0.9905 recall=0.8552758954501453 fpr=0.009671179883945842 6.56 ms/ex
+[trunc] test_iid  n=  8212 auroc=0.9841 recall=0.8181818181818182 fpr=0.025918329293305984 6.09 ms/ex
+[trunc] test_A    n=  7100 auroc=0.9998 recall=1.0 fpr=0.012182566918325326 3.14 ms/ex
+[trunc] test_B    n=  1200 auroc=0.6401 recall=0.347 fpr=0.085 41.1 ms/ex
+[trunc] test_C    n=  3000 auroc=nan recall=0.9976666666666667 fpr=None 8.34 ms/ex
+[trunc] test_D    n=  2348 auroc=0.9998 recall=1.0 fpr=0.04039497307001795 1.25 ms/ex
+[chunk] val       n=  4651 auroc=0.9965 recall=0.9220716360116167 fpr=0.009671179883945842 8.74 ms/ex
+[chunk] test_iid  n=  8212 auroc=0.9922 recall=0.8911898911898912 fpr=0.025918329293305984 9.56 ms/ex
+[chunk] test_A    n=  7100 auroc=0.9998 recall=1.0 fpr=0.009265614275909403 3.13 ms/ex
+[chunk] test_B    n=  1200 auroc=0.9520 recall=0.994 fpr=0.76 309.91 ms/ex
+[chunk] test_C    n=  3000 auroc=nan recall=0.999 fpr=None 12.54 ms/ex
+[chunk] test_D    n=  2348 auroc=0.9998 recall=1.0 fpr=0.03321364452423698 1.26 ms/ex
+wrote /kaggle/working/mcp-guard-data/results/g1/horizon_base.json

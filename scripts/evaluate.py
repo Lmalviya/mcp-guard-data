@@ -18,7 +18,7 @@ import torch
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import ROOT, read_jsonl
+from common import ROOT, encode, read_jsonl, special_ids
 from metrics import auprc, auroc, rates, threshold_at_fpr
 
 BASELINES = {
@@ -45,9 +45,7 @@ class Scorer:
         self.pos = hits[0] if hits else 1
         self.max_len, self.stride, self.device = max_len, stride, device
         self.amp = device.type == "cuda"
-        t = self.tok
-        self.cls = t.cls_token_id if t.cls_token_id is not None else t.bos_token_id
-        self.sep = t.sep_token_id if t.sep_token_id is not None else t.eos_token_id
+        self.cls, self.sep = special_ids(self.tok)
         print(f"[{name}] labels={lab} positive={self.pos}", flush=True)
 
     @torch.no_grad()

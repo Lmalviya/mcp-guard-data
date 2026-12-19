@@ -120,3 +120,32 @@ def check_no_leak(splits, blocks=(("train",), ("val",), ("test_iid", "test_A", "
                     if k in seen and seen[k] != bi:
                         raise AssertionError(f"{what} leak between {blocks[seen[k]]} and {block}: {r['source']} {k}")
                     seen.setdefault(k, bi)
+
+
+# ---------------------------------------------------------------- model inputs
+def special_ids(tok):
+    cls = tok.cls_token_id if tok.cls_token_id is not None else tok.bos_token_id
+    sep = tok.sep_token_id if tok.sep_token_id is not None else tok.eos_token_id
+    return cls, sep
+
+
+def encode(tok, texts, max_len):
+    """Token ids with [CLS] ... [SEP] added explicitly, truncated to max_len.
+
+    Used by BOTH train.py and evaluate.py. Do not call tok(text) directly: on transformers 5.3 the
+    microsoft/deberta-v3-* tokenizers silently omit [CLS]/[SEP] while fine-tuned guards (protectai, ...) add
+    them, so the two code paths disagreed (Step-0 run 1 bug: DeBERTa trained without, evaluated with them).
+    """
+    cls, sep = special_ids(tok)
+    ids = tok(list(texts), add_special_tokens=False, truncation=False)["input_ids"]
+    return [[cls] + x[:max_len - 2] + [sep] for x in ids]
+
+
+def pad_batch(id_lists, pad_id):
+    import torch
+    L = max(len(x) for x in id_lists)
+    ids = torch.full((len(id_lists), L), pad_id if pad_id is not None else 0, dtype=torch.long)
+    att = torch.zeros((len(id_lists), L), dtype=torch.long)
+    for i, x in enumerate(id_lists):
+        ids[i, :len(x)] = torch.tensor(x); att[i, :len(x)] = 1
+    return {"input_ids": ids, "attention_mask": att}

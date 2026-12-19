@@ -14,7 +14,7 @@ import torch
 from transformers import AutoModelForSequenceClassification, AutoTokenizer, get_linear_schedule_with_warmup
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import ROOT, read_jsonl
+from common import ROOT, encode, pad_batch, read_jsonl
 from metrics import binary_report
 
 
@@ -31,7 +31,7 @@ def batches(recs, tok, bs, max_len, shuffle, seed=0):
         idx.sort(key=lambda k: len(recs[k]["text"]))
         order = [idx[i:i + bs] for i in range(0, len(idx), bs)]
     for b in order:
-        enc = tok([recs[k]["text"] for k in b], truncation=True, max_length=max_len, padding=True, return_tensors="pt")
+        enc = pad_batch(encode(tok, [recs[k]["text"] for k in b], max_len), tok.pad_token_id)
         yield b, enc, torch.tensor([recs[k]["label"] for k in b])
 
 
@@ -70,6 +70,7 @@ def main():
     ap.add_argument("--limit-train", type=int, default=0, help="subsample train (smoke tests)")
     ap.add_argument("--limit-val", type=int, default=0)
     ap.add_argument("--seed", type=int, default=13)
+    ap.add_argument("--grad-checkpointing", action="store_true", help="trade compute for memory (large models on a T4)")
     ap.add_argument("--out", default=None, help="default: runs/<goal>/<model-name>")
     a = ap.parse_args()
 
@@ -90,6 +91,8 @@ def main():
         a.model, num_labels=2, id2label={0: "benign", 1: "attack"}, label2id={"benign": 0, "attack": 1},
         dtype=torch.float32).to(device)   # transformers>=5 keeps the checkpoint dtype (often fp16): fp16 master weights -> NaN
 
+    if a.grad_checkpointing:
+        model.gradient_checkpointing_enable()
     w = torch.tensor([len(train) / (2 * nneg), len(train) / (2 * npos)] if a.class_weight == "inverse" else [1.0, 1.0],
                      dtype=torch.float, device=device)
     loss_fn = torch.nn.CrossEntropyLoss(weight=w)

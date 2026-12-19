@@ -1,0 +1,19 @@
+$ python scripts/evaluate.py --goal g1 --model protectai_v2 --tag protectai_v2 --max-len 512
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 202/202 [00:00<00:00, 3336.68it/s]
+[protectai_v2] labels={0: 'SAFE', 1: 'INJECTION'} positive=1
+[trunc] val       n=  4651 auroc=0.5924 recall=0.20087124878993223 fpr=0.009671179883945842 6.54 ms/ex
+[trunc] test_iid  n=  8212 auroc=0.6492 recall=0.30572130572130574 fpr=0.011187768040275966 5.98 ms/ex
+[trunc] test_A    n=  7100 auroc=0.8970 recall=0.0031446540880503146 fpr=0.00017158544955387783 2.7 ms/ex
+[trunc] test_B    n=  1200 auroc=0.5533 recall=0.008 fpr=0.0 27.81 ms/ex
+[trunc] test_C    n=  3000 auroc=nan recall=0.051333333333333335 fpr=None 8.14 ms/ex
+[trunc] test_D    n=  2348 auroc=0.9379 recall=0.5333333333333333 fpr=0.033662477558348294 1.15 ms/ex
+[chunk] val       n=  4651 auroc=0.6148 recall=0.20522749273959343 fpr=0.009671179883945842 7.65 ms/ex
+[chunk] test_iid  n=  8212 auroc=0.6763 recall=0.32116532116532115 fpr=0.011187768040275966 8.58 ms/ex
+[chunk] test_A    n=  7100 auroc=0.8970 recall=0.0031446540880503146 fpr=0.00017158544955387783 2.78 ms/ex
+[chunk] test_B    n=  1200 auroc=0.5949 recall=0.008 fpr=0.0 151.33 ms/ex
+[chunk] test_C    n=  3000 auroc=nan recall=0.06 fpr=None 12.49 ms/ex
+[chunk] test_D    n=  2348 auroc=0.9379 recall=0.5333333333333333 fpr=0.033662477558348294 1.13 ms/ex
+wrote /kaggle/working/mcp-guard-data/results/g1/protectai_v2.json

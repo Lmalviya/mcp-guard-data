@@ -64,6 +64,20 @@ def main():
                     if b["fpr"] is not None and b["recall"] is None:
                         parts.append(f"{n}/{src} {fmt(b['fpr'])}")
             lines.append(f"- **{r['tag']} / {mode}:** " + "; ".join(parts))
+    # consistency check: val metric at training time must equal val metric of the reloaded checkpoint
+    chk = []
+    for r in res:
+        lp = d / f"{r['tag']}.train_log.json"
+        if lp.exists() and "trunc" in r["modes"]:
+            H = json.load(open(lp)).get("history", [])
+            if H:
+                best = max(H, key=lambda x: (x["recall@1%fpr"], x["auroc"]))
+                ev = r["modes"]["trunc"]["splits"]["val"]
+                ok = abs(best["auroc"] - ev["auroc"]) < 0.005
+                chk.append(f"- {r['tag']}: train-time val AUROC {best['auroc']:.4f} vs evaluate {ev['auroc']:.4f} "
+                           + ("OK" if ok else "**MISMATCH: train/eval input pipelines differ, results invalid**"))
+    if chk:
+        lines += ["", "## Train/eval consistency check", ""] + chk
     txt = "\n".join(lines) + "\n"
     (d / "SUMMARY.md").write_text(txt)
     print(txt)
